@@ -1,0 +1,464 @@
+{
+  "0580617B90B8BBC0": {
+    "baseZ": -35.1881,
+    "extentX": 134.458,
+    "extentY": 134.458,
+    "hash": "0580617B90B8BBC0",
+    "height": 72.5973,
+    "model": "sky_flora_gs_dy_01_02.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "08CD60CE0554437B": {
+    "baseZ": -34.5267,
+    "extentX": 75.2012,
+    "extentY": 75.2012,
+    "hash": "08CD60CE0554437B",
+    "height": 59.1239,
+    "model": "sky_flora_gs_03_01.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "0C7BFABA1596C408": {
+    "baseZ": -27.9821,
+    "extentX": 160.407,
+    "extentY": 194.199,
+    "hash": "0C7BFABA1596C408",
+    "height": 75.2763,
+    "model": "sky_flora_gs_05_01.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "1602FBC274B8FD51": {
+    "baseZ": -28.0445,
+    "extentX": 181.512,
+    "extentY": 213.817,
+    "hash": "1602FBC274B8FD51",
+    "height": 75.8013,
+    "model": "sky_flora_gs_s_02_02.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "195107C659637770": {
+    "baseZ": -29.9516,
+    "extentX": 128.586,
+    "extentY": 126.763,
+    "hash": "195107C659637770",
+    "height": 67.4122,
+    "model": "rem_sol_grass_01b.nif",
+    "placements": 35169,
+    "region": "Solstheim"
+  },
+  "1D15285012DC07E8": {
+    "baseZ": -27.9818,
+    "extentX": 157.229,
+    "extentY": 190.141,
+    "hash": "1D15285012DC07E8",
+    "height": 74.9721,
+    "model": "sky_flora_gs_04_01.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "1FA435624E2A299A": {
+    "baseZ": -34.5871,
+    "extentX": 91.4067,
+    "extentY": 91.4067,
+    "hash": "1FA435624E2A299A",
+    "height": 74.9865,
+    "model": "sky_flora_gs_s_sm_01.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "207E1C44A3418035": {
+    "baseZ": -25.9139,
+    "extentX": 27.3321,
+    "extentY": 31.0846,
+    "hash": "207E1C44A3418035",
+    "height": 47.9248,
+    "model": "rem_ac_grass_04.nif",
+    "placements": 25352,
+    "region": "Azura's Coast"
+  },
+  "3B853C24319FBE59": {
+    "baseZ": -27.7311,
+    "extentX": 20.2506,
+    "extentY": 19.53,
+    "hash": "3B853C24319FBE59",
+    "height": 38.3398,
+    "model": "rem_bc_grass_02.nif",
+    "placements": 34835,
+    "region": "Bitter Coast"
+  },
+  "4984FF43923632F9": {
+    "baseZ": -29.9516,
+    "extentX": 128.586,
+    "extentY": 126.763,
+    "hash": "4984FF43923632F9",
+    "height": 67.4122,
+    "model": "rem_sol_grass_01.nif",
+    "placements": 104361,
+    "region": "Solstheim"
+  },
+  "4FA909E1623BD24A": {
+    "baseZ": -58.7402,
+    "extentX": 187.866,
+    "extentY": 185.643,
+    "hash": "4FA909E1623BD24A",
+    "height": 89.7566,
+    "model": "sky_flora_gs_f_01_01.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "55F7274F09039143": {
+    "baseZ": -35.1881,
+    "extentX": 146.857,
+    "extentY": 146.857,
+    "hash": "55F7274F09039143",
+    "height": 75.4248,
+    "model": "sky_flora_gs_03_02.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "5BF84DF0AB53A6F1": {
+    "baseZ": -26.7603,
+    "extentX": 147.195,
+    "extentY": 145.123,
+    "hash": "5BF84DF0AB53A6F1",
+    "height": 66.6024,
+    "model": "rem_al_grass_b.nif",
+    "placements": 35237,
+    "region": "Ashlands"
+  },
+  "5E00899139A9885A": {
+    "baseZ": -27.9769,
+    "extentX": 172.691,
+    "extentY": 207.512,
+    "hash": "5E00899139A9885A",
+    "height": 73.788,
+    "model": "sky_flora_gs_01_03.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "6B13809690930B8D": {
+    "baseZ": -26.0124,
+    "extentX": 223.214,
+    "extentY": 236.614,
+    "hash": "6B13809690930B8D",
+    "height": 73.6012,
+    "model": "rem_gl_grass_01c.nif",
+    "placements": 100827,
+    "region": "Grazelands"
+  },
+  "73C14E7513BD9D20": {
+    "baseZ": -26.0124,
+    "extentX": 223.214,
+    "extentY": 236.614,
+    "hash": "73C14E7513BD9D20",
+    "height": 73.6012,
+    "model": "rem_gl_grass_01b.nif",
+    "placements": 393310,
+    "region": "Grazelands"
+  },
+  "747E3F7DA54E5EA4": {
+    "baseZ": -33.2069,
+    "extentX": 64.5424,
+    "extentY": 63.4147,
+    "hash": "747E3F7DA54E5EA4",
+    "height": 36.7358,
+    "model": "rem_ac_grass_03.nif",
+    "placements": 26040,
+    "region": "Azura's Coast"
+  },
+  "776CD4BC99FAB7B0": {
+    "baseZ": -25.7727,
+    "extentX": 164.874,
+    "extentY": 164.874,
+    "hash": "776CD4BC99FAB7B0",
+    "height": 90.5094,
+    "model": "rem_wg_grass_01b.nif",
+    "placements": 44176,
+    "region": "West Gash"
+  },
+  "78DEF2A699DD90E0": {
+    "baseZ": -23.8311,
+    "extentX": 20.9442,
+    "extentY": 18.4178,
+    "hash": "78DEF2A699DD90E0",
+    "height": 33.5232,
+    "model": "rem_ai_grass_01b.nif",
+    "placements": 42972,
+    "region": "Ascadian Isles",
+    "source": "earlier session, second sub-mesh"
+  },
+  "7D0D39B2BD9B423D": {
+    "baseZ": -26.297,
+    "extentX": 84.7957,
+    "extentY": 83.8065,
+    "hash": "7D0D39B2BD9B423D",
+    "height": 46.6146,
+    "model": "rem_wg_grass_02b.nif",
+    "placements": 42316,
+    "region": "West Gash"
+  },
+  "7D1A7AB9A0744A86": {
+    "baseZ": -29.9516,
+    "extentX": 128.586,
+    "extentY": 126.763,
+    "hash": "7D1A7AB9A0744A86",
+    "height": 67.4122,
+    "model": "rem_sol_grass_02b.nif",
+    "placements": 26664,
+    "region": "Solstheim"
+  },
+  "7DA3487667A1494C": {
+    "baseZ": -25.7727,
+    "extentX": 164.874,
+    "extentY": 164.874,
+    "hash": "7DA3487667A1494C",
+    "height": 90.5094,
+    "model": "rem_wg_grass_01.nif",
+    "placements": 51547,
+    "region": "West Gash"
+  },
+  "86EFCBA62B6667B8": {
+    "baseZ": -24.7699,
+    "extentX": 175.311,
+    "extentY": 175.311,
+    "hash": "86EFCBA62B6667B8",
+    "height": 53.468,
+    "model": "rem_bc_grass_01.nif",
+    "placements": 86088,
+    "region": "Bitter Coast"
+  },
+  "8BC81310D71E9283": {
+    "baseZ": -34.5267,
+    "extentX": 80.0,
+    "extentY": 80.0,
+    "hash": "8BC81310D71E9283",
+    "height": 59.0215,
+    "model": "sky_flora_gs_01_01.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "9033C7849FBF8D9D": {
+    "baseZ": -29.9516,
+    "extentX": 128.586,
+    "extentY": 126.763,
+    "hash": "9033C7849FBF8D9D",
+    "height": 67.4122,
+    "model": "rem_sol_grass_02.nif",
+    "placements": 67538,
+    "region": "Solstheim"
+  },
+  "908CFCD9FA8C9055": {
+    "baseZ": -27.9764,
+    "extentX": 185.955,
+    "extentY": 219.898,
+    "hash": "908CFCD9FA8C9055",
+    "height": 75.4248,
+    "model": "sky_flora_gs_03_03.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "92727EEF83D0CBA9": {
+    "baseZ": -28.517,
+    "extentX": 145.457,
+    "extentY": 159.253,
+    "hash": "92727EEF83D0CBA9",
+    "height": 55.9348,
+    "model": "rem_ac_grass_01.nif",
+    "placements": 108554,
+    "region": "Azura's Coast"
+  },
+  "93B4E28131A49CD9": {
+    "baseZ": -35.4379,
+    "extentX": 33.911,
+    "extentY": 43.213,
+    "hash": "93B4E28131A49CD9",
+    "height": 27.2477,
+    "model": "rem_al_rock.nif",
+    "placements": 17962,
+    "region": "Ashlands"
+  },
+  "992D685B3CD118FC": {
+    "baseZ": -31.5047,
+    "extentX": 110.142,
+    "extentY": 115.912,
+    "hash": "992D685B3CD118FC",
+    "height": 106.148,
+    "model": "rem_bc_grass_03.nif",
+    "placements": 61675,
+    "region": "Bitter Coast"
+  },
+  "9E643B03828775FA": {
+    "baseZ": -25.7727,
+    "extentX": 164.874,
+    "extentY": 164.874,
+    "hash": "9E643B03828775FA",
+    "height": 90.5094,
+    "model": "rem_rr_grass_01.nif",
+    "placements": 41963,
+    "region": "Roth Roryn"
+  },
+  "A2970D350CA43C2F": {
+    "baseZ": -35.892,
+    "extentX": 57.5384,
+    "extentY": 62.0607,
+    "hash": "A2970D350CA43C2F",
+    "height": 29.6491,
+    "model": "rem_wg_grass_04.nif",
+    "placements": 187549,
+    "region": "West Gash"
+  },
+  "B18573DEFD3C212A": {
+    "baseZ": -22.0096,
+    "extentX": 181.4,
+    "extentY": 185.117,
+    "hash": "B18573DEFD3C212A",
+    "height": 45.6937,
+    "model": "rem_ai_grass_01b.nif",
+    "placements": 42972,
+    "region": "Ascadian Isles",
+    "source": "earlier session"
+  },
+  "B2C1FFA2997CC614": {
+    "baseZ": -26.297,
+    "extentX": 84.7957,
+    "extentY": 83.8065,
+    "hash": "B2C1FFA2997CC614",
+    "height": 46.6146,
+    "model": "rem_wg_grass_02.nif",
+    "placements": 49042,
+    "region": "West Gash"
+  },
+  "B4278CB978BEECB2": {
+    "baseZ": -26.7603,
+    "extentX": 147.195,
+    "extentY": 145.123,
+    "hash": "B4278CB978BEECB2",
+    "height": 66.6024,
+    "model": "rem_al_grass.nif",
+    "placements": 106553,
+    "region": "Ashlands"
+  },
+  "B4D5B0B38BD4BBA0": {
+    "baseZ": -35.3688,
+    "extentX": 131.07,
+    "extentY": 131.07,
+    "hash": "B4D5B0B38BD4BBA0",
+    "height": 73.788,
+    "model": "sky_flora_gs_01_02.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "B835B2CC1637FFB8": {
+    "baseZ": -22.0096,
+    "extentX": 181.4,
+    "extentY": 185.117,
+    "hash": "B835B2CC1637FFB8",
+    "height": 45.6937,
+    "model": "rem_ai_grass_01c.nif",
+    "placements": 61309,
+    "region": "Ascadian Isles"
+  },
+  "BD631389E94194A3": {
+    "baseZ": -34.7569,
+    "extentX": 194.865,
+    "extentY": 182.685,
+    "hash": "BD631389E94194A3",
+    "height": 79.2337,
+    "model": "rem_at_grass.nif",
+    "placements": 263870,
+    "region": "Aanthirin"
+  },
+  "C099466563C7BEC0": {
+    "baseZ": -30.5881,
+    "extentX": 139.621,
+    "extentY": 211.316,
+    "hash": "C099466563C7BEC0",
+    "height": 72.5973,
+    "model": "sky_flora_gs_dy_01_03.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "C0F3FD7BBDD79264": {
+    "baseZ": -35.4379,
+    "extentX": 33.911,
+    "extentY": 43.213,
+    "hash": "C0F3FD7BBDD79264",
+    "height": 27.2477,
+    "model": "rem_wg_grass_03.nif",
+    "placements": 180929,
+    "region": "West Gash"
+  },
+  "C2733089EE62A6BA": {
+    "baseZ": -26.0124,
+    "extentX": 223.214,
+    "extentY": 236.614,
+    "hash": "C2733089EE62A6BA",
+    "height": 73.6012,
+    "model": "rem_gl_grass_01.nif",
+    "placements": 167316,
+    "region": "Grazelands"
+  },
+  "C3DF7FD73F935913": {
+    "baseZ": -27.9784,
+    "extentX": 185.445,
+    "extentY": 219.39,
+    "hash": "C3DF7FD73F935913",
+    "height": 75.7771,
+    "model": "sky_flora_gs_s_01_02.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "D9DB0F62DAE9BC80": {
+    "baseZ": -22.1201,
+    "extentX": 190.47,
+    "extentY": 194.373,
+    "hash": "D9DB0F62DAE9BC80",
+    "height": 47.9783,
+    "model": "rem_ai_grass_01.nif",
+    "placements": 161270,
+    "region": "Ascadian Isles"
+  },
+  "E48812FF092284E1": {
+    "baseZ": -31.2203,
+    "extentX": 174.549,
+    "extentY": 191.103,
+    "hash": "E48812FF092284E1",
+    "height": 67.1217,
+    "model": "rem_rr_grass_02.nif",
+    "placements": 62902,
+    "region": "Roth Roryn"
+  },
+  "F27802ED2321719B": {
+    "baseZ": -56.5856,
+    "extentX": 195.876,
+    "extentY": 153.354,
+    "hash": "F27802ED2321719B",
+    "height": 110.827,
+    "model": "sky_flora_gs_s_med_02.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "FA5C18191665CFCC": {
+    "baseZ": -59.4596,
+    "extentX": 228.205,
+    "extentY": 165.589,
+    "hash": "FA5C18191665CFCC",
+    "height": 118.398,
+    "model": "sky_flora_gs_s_05_03.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  },
+  "FDE08266911D04FB": {
+    "baseZ": -34.5266,
+    "extentX": 82.3043,
+    "extentY": 82.3043,
+    "hash": "FDE08266911D04FB",
+    "height": 73.3072,
+    "model": "sky_flora_gs_s_sm_05.nif",
+    "placements": 0,
+    "region": "Skyrim (Home of the Nords)"
+  }
+}

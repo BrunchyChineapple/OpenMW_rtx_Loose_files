@@ -1,0 +1,1200 @@
+#usda 1.0
+(
+    customLayerData = {
+        string lightspeed_game_name = "RTX Remix (OpenMW)"
+        string lightspeed_layer_type = "replacement"
+    }
+    timeCodesPerSecond = 24
+    upAxis = "Z"
+)
+
+# OpenMW groundcover, replaced with clusters of the scatter pack's grass.
+#
+# Written by grasslayer.py on 2026-08-10 08:25 from 45 harvested mesh hashes covering 2,612,336
+# placements. Hashes and patch dimensions come from the engine's own [Remix grass] log lines, accumulated
+# across runs by grassharvest.py. The ground plane, local z -23.00, was measured from the groundcover
+# plugins against LAND heights. Asset heights, floors and triangle counts are read from the USD stages as this
+# file is generated.
+#
+# One PointInstancer per patch, so a cluster shares a single geometry, acceleration structure and opacity
+# micromap array. Copy counts come from a budget of 8000 triangles of geometry per patch.
+#
+# Placement within a patch is a jittered grid with varied yaw and scale, seeded at 20260809 so regenerating does
+# not reshuffle the world.
+
+over "RootNode"
+{
+    over "meshes"
+    {
+        # rem_gl_grass_01b.nif -- Grazelands, 393,310 placements
+        # patch 237 units across, blades to z 47.59; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.921 -> 12 instances sharing one geometry
+        over "mesh_73C14E7513BD9D20" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-68.479, -81.795, -20.413), (-12.853, -66.932, -20.698), (12.050, -83.912, -20.875), (70.699, -69.337, -20.495), (-70.638, -28.411, -20.587), (-16.222, -19.042, -20.594), (38.675, -11.878, -20.573), (70.386, -42.486, -20.835), (-80.591, 16.557, -20.980), (-20.343, 10.323, -20.938), (10.160, 12.185, -20.942), (70.157, 15.347, -20.840)]
+                quath[] orientations = [(0.877653, 0, 0, 0.479297), (-0.880979, 0, 0, 0.473156), (-0.861244, 0, 0, 0.508192), (-0.466154, 0, 0, 0.884704), (0.827280, 0, 0, 0.561790), (-0.035632, 0, 0, 0.999365), (-0.489847, 0, 0, 0.871809), (0.456992, 0, 0, 0.889471), (-0.256722, 0, 0, 0.966485), (0.493425, 0, 0, 0.869788), (-0.999993, 0, 0, 0.003831), (0.995298, 0, 0, 0.096862)]
+                float3[] scales = [(2.136745, 2.136745, 2.136745), (1.902043, 1.902043, 1.902043), (1.755157, 1.755157, 1.755157), (2.069732, 2.069732, 2.069732), (1.993690, 1.993690, 1.993690), (1.987710, 1.987710, 1.987710), (2.004871, 2.004871, 2.004871), (1.788744, 1.788744, 1.788744), (1.668517, 1.668517, 1.668517), (1.703174, 1.703174, 1.703174), (1.700040, 1.700040, 1.700040), (1.784741, 1.784741, 1.784741)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_73C14E7513BD9D20/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_at_grass.nif -- Aanthirin, 263,870 placements
+        # patch 195 units across, blades to z 44.48; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.836 -> 12 instances sharing one geometry
+        over "mesh_BD631389E94194A3" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-48.582, -66.288, -20.677), (-11.227, -52.851, -20.812), (32.852, -58.743, -20.622), (50.271, -64.745, -20.479), (-71.856, -21.538, -20.612), (-24.228, -12.288, -20.552), (22.026, -12.164, -20.547), (68.371, -31.629, -20.483), (-75.670, 31.542, -21.110), (-34.421, 34.539, -20.642), (15.002, 33.015, -20.623), (75.160, 6.256, -20.786)]
+                quath[] orientations = [(-0.960129, 0, 0, 0.279556), (-0.765450, 0, 0, 0.643495), (0.498999, 0, 0, 0.866603), (-0.983762, 0, 0, 0.179478), (-0.034091, 0, 0, 0.999419), (0.707236, 0, 0, 0.706978), (0.931566, 0, 0, 0.363572), (0.033081, 0, 0, 0.999453), (0.045110, 0, 0, 0.998982), (0.706932, 0, 0, 0.707282), (0.028793, 0, 0, 0.999585), (-0.874661, 0, 0, 0.484735)]
+                float3[] scales = [(1.919380, 1.919380, 1.919380), (1.807328, 1.807328, 1.807328), (1.964785, 1.964785, 1.964785), (2.082634, 2.082634, 2.082634), (1.973087, 1.973087, 1.973087), (2.022557, 2.022557, 2.022557), (2.026253, 2.026253, 2.026253), (2.079024, 2.079024, 2.079024), (1.561069, 1.561069, 1.561069), (1.948262, 1.948262, 1.948262), (1.963821, 1.963821, 1.963821), (1.828949, 1.828949, 1.828949)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_BD631389E94194A3/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_wg_grass_04.nif -- West Gash, 187,549 placements
+        # patch 62 units across, blades to z -6.24; FescueDryShort 20.8 tall natively,
+        # 360 tris, scale 0.805 -> 14 instances sharing one geometry
+        over "mesh_A2970D350CA43C2F" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-22.607, -22.655, -15.826), (-10.541, -21.061, -16.374), (8.230, -16.367, -17.399), (18.586, -21.939, -15.746), (-18.435, -6.585, -15.538), (-10.227, -7.263, -17.435), (6.711, -5.897, -16.683), (24.394, -7.499, -16.839), (-17.210, 9.218, -15.494), (-4.066, 9.651, -16.931), (10.535, 5.939, -16.931), (20.912, 10.180, -15.567), (-21.941, 19.655, -16.062), (-3.042, 20.552, -16.045)]
+                quath[] orientations = [(0.725011, 0, 0, 0.688737), (0.370696, 0, 0, 0.928754), (-0.973939, 0, 0, 0.226809), (0.804820, 0, 0, 0.593519), (-0.995896, 0, 0, 0.090510), (0.841416, 0, 0, 0.540388), (-0.896220, 0, 0, 0.443611), (0.039113, 0, 0, 0.999235), (0.409864, 0, 0, 0.912147), (-0.897904, 0, 0, 0.440191), (-0.928517, 0, 0, 0.371291), (0.986201, 0, 0, 0.165550), (0.841083, 0, 0, 0.540906), (0.659131, 0, 0, 0.752029)]
+                float3[] scales = [(0.883307, 0.883307, 0.883307), (0.815802, 0.815802, 0.815802), (0.689575, 0.689575, 0.689575), (0.893115, 0.893115, 0.893115), (0.918764, 0.918764, 0.918764), (0.685118, 0.685118, 0.685118), (0.777807, 0.777807, 0.777807), (0.758562, 0.758562, 0.758562), (0.924163, 0.924163, 0.924163), (0.747212, 0.747212, 0.747212), (0.747174, 0.747174, 0.747174), (0.915168, 0.915168, 0.915168), (0.854165, 0.854165, 0.854165), (0.856342, 0.856342, 0.856342)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_A2970D350CA43C2F/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryShort.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_wg_grass_03.nif -- West Gash, 180,929 placements
+        # patch 43 units across, blades to z -8.19; FescueShort 16.1 tall natively,
+        # 625 tris, scale 0.921 -> 4 instances sharing one geometry
+        over "mesh_C0F3FD7BBDD79264" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-7.399, -12.706, -22.832), (4.539, -2.966, -22.810), (-13.388, 3.770, -22.834), (12.481, 2.884, -22.780)]
+                quath[] orientations = [(0.897117, 0, 0, 0.441793), (-0.629921, 0, 0, 0.776659), (0.917905, 0, 0, 0.396799), (-0.926250, 0, 0, 0.376909)]
+                float3[] scales = [(0.804943, 0.804943, 0.804943), (0.911246, 0.911246, 0.911246), (0.794250, 0.794250, 0.794250), (1.053785, 1.053785, 1.053785)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_C0F3FD7BBDD79264/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueShort.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_gl_grass_01.nif -- Grazelands, 167,316 placements
+        # patch 237 units across, blades to z 47.59; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.921 -> 12 instances sharing one geometry
+        over "mesh_C2733089EE62A6BA" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-67.567, -69.174, -20.522), (-20.711, -57.923, -20.798), (16.295, -62.053, -20.691), (82.723, -74.985, -20.725), (-76.376, -29.893, -20.724), (-35.699, -9.548, -20.828), (37.232, -22.882, -20.340), (80.124, -10.517, -20.532), (-82.846, 29.113, -20.337), (-9.325, 23.719, -20.910), (35.978, 42.449, -20.868), (82.501, 9.004, -20.449)]
+                quath[] orientations = [(-0.770680, 0, 0, 0.637222), (0.897567, 0, 0, 0.440879), (-0.204958, 0, 0, 0.978771), (0.277257, 0, 0, 0.960796), (-0.628752, 0, 0, 0.777606), (-0.133415, 0, 0, 0.991060), (-0.655129, 0, 0, 0.755517), (-0.845683, 0, 0, 0.533686), (-0.974680, 0, 0, 0.223604), (-0.568584, 0, 0, 0.822625), (-0.592023, 0, 0, 0.805921), (0.623781, 0, 0, 0.781599)]
+                float3[] scales = [(2.046804, 2.046804, 2.046804), (1.819325, 1.819325, 1.819325), (1.907483, 1.907483, 1.907483), (1.879379, 1.879379, 1.879379), (1.879879, 1.879879, 1.879879), (1.794657, 1.794657, 1.794657), (2.197681, 2.197681, 2.197681), (2.038555, 2.038555, 2.038555), (2.199673, 2.199673, 2.199673), (1.726388, 1.726388, 1.726388), (1.761521, 1.761521, 1.761521), (2.107574, 2.107574, 2.107574)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_C2733089EE62A6BA/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ai_grass_01.nif -- Ascadian Isles, 161,270 placements
+        # patch 194 units across, blades to z 25.86; FescueMedium 22.3 tall natively,
+        # 436 tris, scale 1.800 -> 9 instances sharing one geometry
+        over "mesh_D9DB0F62DAE9BC80" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-70.865, -52.894, -22.672), (2.462, -36.548, -22.628), (54.060, -60.575, -22.628), (-36.224, 3.583, -22.657), (4.393, 3.019, -22.609), (50.233, -16.373, -22.569), (-56.330, 64.720, -22.667), (5.526, 63.644, -22.604), (49.933, 59.142, -22.596)]
+                quath[] orientations = [(0.212787, 0, 0, 0.977099), (0.724666, 0, 0, 0.689100), (-0.212686, 0, 0, 0.977121), (-0.640314, 0, 0, 0.768114), (0.999887, 0, 0, 0.015022), (0.707696, 0, 0, 0.706517), (-0.373831, 0, 0, 0.927497), (-0.834978, 0, 0, 0.550284), (0.497829, 0, 0, 0.867275)]
+                float3[] scales = [(1.554079, 1.554079, 1.554079), (1.763354, 1.763354, 1.763354), (1.761639, 1.761639, 1.761639), (1.624236, 1.624236, 1.624236), (1.851826, 1.851826, 1.851826), (2.041751, 2.041751, 2.041751), (1.577026, 1.577026, 1.577026), (1.875782, 1.875782, 1.875782), (1.913781, 1.913781, 1.913781)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_D9DB0F62DAE9BC80/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueMedium.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ac_grass_01.nif -- Azura's Coast, 108,554 placements
+        # patch 159 units across, blades to z 27.42; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.372 -> 12 instances sharing one geometry
+        over "mesh_92727EEF83D0CBA9" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-56.455, -53.612, -21.227), (-25.304, -44.541, -21.457), (26.828, -61.048, -21.555), (47.702, -42.489, -21.381), (-48.345, -24.758, -21.445), (-28.242, -28.537, -21.461), (18.258, -23.066, -21.273), (61.084, -26.822, -21.480), (-41.875, 13.152, -21.360), (-23.075, 8.248, -21.420), (11.675, 20.718, -21.588), (60.293, 22.480, -21.380)]
+                quath[] orientations = [(0.373118, 0, 0, 0.927784), (-0.357516, 0, 0, 0.933907), (-0.355646, 0, 0, 0.934621), (0.158305, 0, 0, 0.987390), (-0.215689, 0, 0, 0.976462), (-0.996566, 0, 0, 0.082801), (-0.716798, 0, 0, 0.697281), (-0.954768, 0, 0, 0.297352), (-0.535561, 0, 0, 0.844497), (-0.644232, 0, 0, 0.764831), (-0.259642, 0, 0, 0.965705), (0.211939, 0, 0, 0.977283)]
+                float3[] scales = [(1.464828, 1.464828, 1.464828), (1.274736, 1.274736, 1.274736), (1.193657, 1.193657, 1.193657), (1.337105, 1.337105, 1.337105), (1.284583, 1.284583, 1.284583), (1.271745, 1.271745, 1.271745), (1.426786, 1.426786, 1.426786), (1.255278, 1.255278, 1.255278), (1.354865, 1.354865, 1.354865), (1.305303, 1.305303, 1.305303), (1.166645, 1.166645, 1.166645), (1.338228, 1.338228, 1.338228)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_92727EEF83D0CBA9/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_al_grass.nif -- Ashlands, 106,553 placements
+        # patch 147 units across, blades to z 39.84; RedGrassTall 36.7 tall natively,
+        # 627 tris, scale 1.710 -> 8 instances sharing one geometry
+        over "mesh_B4278CB978BEECB2" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-46.348, -38.409, -20.952), (-10.032, -51.753, -21.021), (49.257, -36.333, -21.141), (-35.657, -8.574, -20.740), (11.650, 5.767, -20.791), (42.592, 4.314, -20.715), (-33.989, 50.570, -20.719), (-3.257, 46.551, -20.937)]
+                quath[] orientations = [(-0.630733, 0, 0, 0.776000), (-0.264157, 0, 0, 0.964480), (0.180647, 0, 0, 0.983548), (0.821486, 0, 0, 0.570229), (0.817998, 0, 0, 0.575221), (0.113645, 0, 0, 0.993521), (-0.931755, 0, 0, 0.363086), (-0.819781, 0, 0, 0.572678)]
+                float3[] scales = [(1.691682, 1.691682, 1.691682), (1.634512, 1.634512, 1.634512), (1.535386, 1.535386, 1.535386), (1.867298, 1.867298, 1.867298), (1.825101, 1.825101, 1.825101), (1.887387, 1.887387, 1.887387), (1.884038, 1.884038, 1.884038), (1.704418, 1.704418, 1.704418)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_B4278CB978BEECB2/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_sol_grass_01.nif -- Solstheim, 104,361 placements
+        # patch 129 units across, blades to z 37.46; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.645 -> 6 instances sharing one geometry
+        over "mesh_4984FF43923632F9" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-37.889, -31.426, -20.766), (6.243, -30.883, -20.820), (24.808, -29.660, -21.140), (-30.355, 3.681, -21.275), (4.607, 8.145, -21.069), (30.674, -10.527, -20.723)]
+                quath[] orientations = [(0.956715, 0, 0, 0.291026), (0.148661, 0, 0, 0.988888), (0.231933, 0, 0, 0.972732), (-0.984737, 0, 0, 0.174050), (0.657535, 0, 0, 0.753424), (0.586300, 0, 0, 0.810094)]
+                float3[] scales = [(1.845804, 1.845804, 1.845804), (1.800557, 1.800557, 1.800557), (1.536275, 1.536275, 1.536275), (1.424888, 1.424888, 1.424888), (1.595029, 1.595029, 1.595029), (1.880648, 1.880648, 1.880648)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_4984FF43923632F9/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_gl_grass_01c.nif -- Grazelands, 100,827 placements
+        # patch 237 units across, blades to z 47.59; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.921 -> 12 instances sharing one geometry
+        over "mesh_6B13809690930B8D" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-59.660, -81.511, -20.930), (-8.045, -83.523, -20.594), (38.877, -72.401, -20.627), (88.777, -87.870, -20.840), (-88.489, -39.847, -20.808), (-37.396, -39.383, -21.021), (35.849, -11.542, -20.923), (92.670, -22.732, -20.327), (-92.791, 30.302, -20.485), (-13.669, 40.368, -20.869), (31.410, 31.012, -20.451), (74.905, 14.861, -20.556)]
+                quath[] orientations = [(-0.989087, 0, 0, 0.147333), (0.260586, 0, 0, 0.965451), (-0.902500, 0, 0, 0.430690), (0.419357, 0, 0, 0.907821), (0.542211, 0, 0, 0.840243), (0.653078, 0, 0, 0.757291), (0.894517, 0, 0, 0.447033), (0.706085, 0, 0, 0.708127), (-0.609083, 0, 0, 0.793106), (0.374378, 0, 0, 0.927276), (-0.451804, 0, 0, 0.892117), (-0.544213, 0, 0, 0.838947)]
+                float3[] scales = [(1.709994, 1.709994, 1.709994), (1.987838, 1.987838, 1.987838), (1.960451, 1.960451, 1.960451), (1.784187, 1.784187, 1.784187), (1.810859, 1.810859, 1.810859), (1.635027, 1.635027, 1.635027), (1.716048, 1.716048, 1.716048), (2.208316, 2.208316, 2.208316), (2.077360, 2.077360, 2.077360), (1.760081, 1.760081, 1.760081), (2.105845, 2.105845, 2.105845), (2.019301, 2.019301, 2.019301)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_6B13809690930B8D/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_bc_grass_01.nif -- Bitter Coast, 86,088 placements
+        # patch 175 units across, blades to z 28.70; GroundCover 21.1 tall natively,
+        # 926 tris, scale 1.800 -> 5 instances sharing one geometry
+        over "mesh_86EFCBA62B6667B8" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-62.584, -54.055, -9.931), (-17.367, -41.007, -11.564), (36.956, -45.360, -10.400), (-33.055, 9.862, -12.764), (5.714, 0.799, -11.775)]
+                quath[] orientations = [(0.886157, 0, 0, 0.463386), (0.820976, 0, 0, 0.570962), (0.669909, 0, 0, 0.742443), (0.989655, 0, 0, 0.143465), (-0.609337, 0, 0, 0.792911)]
+                float3[] scales = [(2.024889, 2.024889, 2.024889), (1.771811, 1.771811, 1.771811), (1.952236, 1.952236, 1.952236), (1.585920, 1.585920, 1.585920), (1.739203, 1.739203, 1.739203)]
+                int[] protoIndices = [0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_86EFCBA62B6667B8/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/GroundCover.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_sol_grass_02.nif -- Solstheim, 67,538 placements
+        # patch 129 units across, blades to z 37.46; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.645 -> 6 instances sharing one geometry
+        over "mesh_9033C7849FBF8D9D" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-30.771, -24.896, -21.109), (-0.961, -33.629, -20.980), (31.352, -34.134, -21.008), (-40.733, 5.631, -21.268), (-3.122, 0.026, -21.091), (30.060, 12.154, -21.284)]
+                quath[] orientations = [(0.577857, 0, 0, 0.816138), (-0.408459, 0, 0, 0.912777), (-0.999709, 0, 0, 0.024116), (-0.713669, 0, 0, 0.700483), (0.018738, 0, 0, 0.999824), (0.999041, 0, 0, 0.043792)]
+                float3[] scales = [(1.561851, 1.561851, 1.561851), (1.668741, 1.668741, 1.668741), (1.645262, 1.645262, 1.645262), (1.430556, 1.430556, 1.430556), (1.577056, 1.577056, 1.577056), (1.417818, 1.417818, 1.417818)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_9033C7849FBF8D9D/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_rr_grass_02.nif -- Roth Roryn, 62,902 placements
+        # patch 191 units across, blades to z 35.90; RedGrassTall 36.7 tall natively,
+        # 627 tris, scale 1.603 -> 12 instances sharing one geometry
+        over "mesh_E48812FF092284E1" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-67.142, -67.634, -21.034), (-18.713, -73.442, -20.941), (21.588, -59.856, -20.947), (67.012, -63.248, -20.837), (-68.606, -27.210, -21.164), (-26.313, -33.158, -21.309), (27.948, -27.965, -20.911), (68.668, -29.616, -21.142), (-47.478, 20.078, -21.222), (-15.929, 18.271, -20.779), (29.888, 12.441, -21.114), (54.754, 8.719, -21.016)]
+                quath[] orientations = [(0.475544, 0, 0, 0.879692), (-0.690874, 0, 0, 0.722975), (-0.997689, 0, 0, 0.067941), (-0.404541, 0, 0, 0.914520), (-0.277085, 0, 0, 0.960845), (-0.297582, 0, 0, 0.954696), (-0.799134, 0, 0, 0.601154), (-0.366502, 0, 0, 0.930417), (0.800316, 0, 0, 0.599578), (0.347289, 0, 0, 0.937758), (0.112718, 0, 0, 0.993627), (0.574345, 0, 0, 0.818613)]
+                float3[] scales = [(1.624389, 1.624389, 1.624389), (1.700569, 1.700569, 1.700569), (1.695637, 1.695637, 1.695637), (1.787224, 1.787224, 1.787224), (1.517084, 1.517084, 1.517084), (1.396797, 1.396797, 1.396797), (1.725641, 1.725641, 1.725641), (1.535193, 1.535193, 1.535193), (1.468985, 1.468985, 1.468985), (1.834837, 1.834837, 1.834837), (1.557920, 1.557920, 1.557920), (1.639257, 1.639257, 1.639257)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_E48812FF092284E1/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_bc_grass_03.nif -- Bitter Coast, 61,675 placements
+        # patch 116 units across, blades to z 74.64; FescueDryTall 32.9 tall natively,
+        # 773 tris, scale 1.800 -> 4 instances sharing one geometry
+        over "mesh_992D685B3CD118FC" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-13.888, -17.643, -20.046), (30.821, -37.672, -19.296), (-20.350, 11.848, -20.129), (23.704, 38.269, -20.007)]
+                quath[] orientations = [(0.251173, 0, 0, 0.967942), (-0.832606, 0, 0, 0.553865), (0.967360, 0, 0, 0.253407), (0.996071, 0, 0, 0.088555)]
+                float3[] scales = [(1.609785, 1.609785, 1.609785), (2.018343, 2.018343, 2.018343), (1.564286, 1.564286, 1.564286), (1.630722, 1.630722, 1.630722)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_992D685B3CD118FC/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ai_grass_01c.nif -- Ascadian Isles, 61,309 placements
+        # patch 185 units across, blades to z 23.68; GroundCover 21.1 tall natively,
+        # 926 tris, scale 1.800 -> 5 instances sharing one geometry
+        over "mesh_B835B2CC1637FFB8" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-38.933, -54.231, -9.944), (7.184, -67.552, -11.638), (69.568, -63.667, -9.854), (-49.991, -3.294, -12.882), (-8.916, 1.499, -11.677)]
+                quath[] orientations = [(-0.390662, 0, 0, 0.920534), (0.247267, 0, 0, 0.968947), (-0.958601, 0, 0, 0.284754), (-0.429421, 0, 0, 0.903104), (0.826881, 0, 0, 0.562377)]
+                float3[] scales = [(2.022748, 2.022748, 2.022748), (1.760317, 1.760317, 1.760317), (2.036772, 2.036772, 2.036772), (1.567567, 1.567567, 1.567567), (1.754273, 1.754273, 1.754273)]
+                int[] protoIndices = [0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_B835B2CC1637FFB8/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/GroundCover.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_wg_grass_01.nif -- West Gash, 51,547 placements
+        # patch 165 units across, blades to z 64.74; FescueTall 36.7 tall natively,
+        # 627 tris, scale 2.388 -> 5 instances sharing one geometry
+        over "mesh_7DA3487667A1494C" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-44.812, -49.630, -20.075), (10.756, -52.280, -20.362), (58.615, -46.055, -20.176), (-42.303, -15.694, -20.192), (-15.151, 10.385, -20.528)]
+                quath[] orientations = [(0.919790, 0, 0, 0.392412), (-0.945863, 0, 0, 0.324566), (0.606647, 0, 0, 0.794972), (0.938819, 0, 0, 0.344412), (-0.911932, 0, 0, 0.410342)]
+                float3[] scales = [(2.416438, 2.416438, 2.416438), (2.178910, 2.178910, 2.178910), (2.333064, 2.333064, 2.333064), (2.319951, 2.319951, 2.319951), (2.041828, 2.041828, 2.041828)]
+                int[] protoIndices = [0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_7DA3487667A1494C/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_wg_grass_02.nif -- West Gash, 49,042 placements
+        # patch 85 units across, blades to z 20.32; FescueDryTall 32.9 tall natively,
+        # 773 tris, scale 1.315 -> 4 instances sharing one geometry
+        over "mesh_B2C1FFA2997CC614" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-24.498, -7.555, -20.702), (16.471, -14.408, -20.880), (-19.013, 15.325, -20.696), (15.826, 17.401, -20.890)]
+                quath[] orientations = [(-0.729065, 0, 0, 0.684445), (0.970031, 0, 0, 0.242983), (-0.878754, 0, 0, 0.477274), (0.251184, 0, 0, 0.967939)]
+                float3[] scales = [(1.252053, 1.252053, 1.252053), (1.155381, 1.155381, 1.155381), (1.255661, 1.255661, 1.255661), (1.149574, 1.149574, 1.149574)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_B2C1FFA2997CC614/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_wg_grass_01b.nif -- West Gash, 44,176 placements
+        # patch 165 units across, blades to z 64.74; FescueTall 36.7 tall natively,
+        # 627 tris, scale 2.388 -> 5 instances sharing one geometry
+        over "mesh_776CD4BC99FAB7B0" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-53.636, -44.844, -19.837), (8.535, -35.985, -20.080), (49.416, -49.420, -19.894), (-51.379, 0.469, -19.823), (-5.641, -10.007, -20.449)]
+                quath[] orientations = [(-0.998976, 0, 0, 0.045253), (-0.539697, 0, 0, 0.841859), (-0.756666, 0, 0, 0.653802), (-0.463235, 0, 0, 0.886236), (0.400147, 0, 0, 0.916451)]
+                float3[] scales = [(2.612959, 2.612959, 2.612959), (2.412060, 2.412060, 2.412060), (2.566040, 2.566040, 2.566040), (2.624645, 2.624645, 2.624645), (2.106985, 2.106985, 2.106985)]
+                int[] protoIndices = [0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_776CD4BC99FAB7B0/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ai_grass_01b.nif -- Ascadian Isles, 42,972 placements
+        # patch 21 units across, blades to z 9.69; SeedHeads 27.8 tall natively,
+        # 390 tris, scale 1.177 -> 1 instances sharing one geometry
+        over "mesh_78DEF2A699DD90E0" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(0.000, 0.000, -22.725)]
+                quath[] orientations = [(0.550217, 0, 0, 0.835022)]
+                float3[] scales = [(1.296904, 1.296904, 1.296904)]
+                int[] protoIndices = [0]
+                custom rel prototypes = </RootNode/meshes/mesh_78DEF2A699DD90E0/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/SeedHeads.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ai_grass_01b.nif -- Ascadian Isles, 42,972 placements
+        # patch 185 units across, blades to z 23.68; FescueShort 16.1 tall natively,
+        # 625 tris, scale 1.800 -> 6 instances sharing one geometry
+        over "mesh_B18573DEFD3C212A" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-66.591, -69.151, -22.580), (-8.534, -35.294, -22.611), (47.319, -65.978, -22.613), (-37.837, -5.386, -22.606), (-17.601, -7.462, -22.669), (49.834, 7.273, -22.637)]
+                quath[] orientations = [(-0.977487, 0, 0, 0.210995), (-0.375203, 0, 0, 0.926943), (0.736215, 0, 0, 0.676748), (-0.778258, 0, 0, 0.627945), (0.076700, 0, 0, 0.997054), (-0.810556, 0, 0, 0.585661)]
+                float3[] scales = [(2.010021, 2.010021, 2.010021), (1.862036, 1.862036, 1.862036), (1.852472, 1.852472, 1.852472), (1.885550, 1.885550, 1.885550), (1.582756, 1.582756, 1.582756), (1.735562, 1.735562, 1.735562)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_B18573DEFD3C212A/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueShort.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_wg_grass_02b.nif -- West Gash, 42,316 placements
+        # patch 85 units across, blades to z 20.32; FescueDryTall 32.9 tall natively,
+        # 773 tris, scale 1.315 -> 4 instances sharing one geometry
+        over "mesh_7D0D39B2BD9B423D" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-26.047, -26.443, -20.280), (26.209, -5.730, -20.467), (-13.071, 19.502, -20.372), (5.793, 24.011, -20.774)]
+                quath[] orientations = [(-0.987006, 0, 0, 0.160685), (-0.231725, 0, 0, 0.972781), (0.838324, 0, 0, 0.545172), (-0.692182, 0, 0, 0.721723)]
+                float3[] scales = [(1.482396, 1.482396, 1.482396), (1.380170, 1.380170, 1.380170), (1.431939, 1.431939, 1.431939), (1.212820, 1.212820, 1.212820)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_7D0D39B2BD9B423D/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_rr_grass_01.nif -- Roth Roryn, 41,963 placements
+        # patch 165 units across, blades to z 64.74; RedGrassTall 36.7 tall natively,
+        # 627 tris, scale 2.388 -> 5 instances sharing one geometry
+        over "mesh_9E643B03828775FA" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-61.191, -61.868, -20.360), (6.768, -34.128, -19.983), (44.174, -52.436, -19.764), (-37.606, -3.015, -19.894), (6.747, 13.810, -20.089)]
+                quath[] orientations = [(0.845315, 0, 0, 0.534268), (0.866907, 0, 0, 0.498470), (0.403086, 0, 0, 0.915162), (0.833653, 0, 0, 0.552289), (-0.999191, 0, 0, 0.040221)]
+                float3[] scales = [(2.181036, 2.181036, 2.181036), (2.492130, 2.492130, 2.492130), (2.673628, 2.673628, 2.673628), (2.566162, 2.566162, 2.566162), (2.405065, 2.405065, 2.405065)]
+                int[] protoIndices = [0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_9E643B03828775FA/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_al_grass_b.nif -- Ashlands, 35,237 placements
+        # patch 147 units across, blades to z 39.84; RedGrassTall 36.7 tall natively,
+        # 627 tris, scale 1.710 -> 8 instances sharing one geometry
+        over "mesh_5BF84DF0AB53A6F1" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-40.432, -38.924, -21.236), (11.326, -52.727, -20.826), (42.145, -54.018, -20.982), (-51.862, 1.951, -21.034), (-13.449, 11.749, -21.179), (39.118, -9.715, -20.764), (-29.628, 28.249, -20.669), (-12.412, 40.194, -20.887)]
+                quath[] orientations = [(0.100147, 0, 0, 0.994973), (0.844966, 0, 0, 0.534820), (0.045533, 0, 0, 0.998963), (0.926186, 0, 0, 0.377066), (-0.085661, 0, 0, 0.996324), (0.905142, 0, 0, 0.425109), (0.949234, 0, 0, 0.314571), (-0.907737, 0, 0, 0.419540)]
+                float3[] scales = [(1.456876, 1.456876, 1.456876), (1.795928, 1.795928, 1.795928), (1.667455, 1.667455, 1.667455), (1.624045, 1.624045, 1.624045), (1.504235, 1.504235, 1.504235), (1.846768, 1.846768, 1.846768), (1.925597, 1.925597, 1.925597), (1.745905, 1.745905, 1.745905)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_5BF84DF0AB53A6F1/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_sol_grass_01b.nif -- Solstheim, 35,169 placements
+        # patch 129 units across, blades to z 37.46; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.645 -> 6 instances sharing one geometry
+        over "mesh_195107C659637770" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-27.814, -40.603, -20.849), (-7.889, -27.512, -21.083), (42.215, -43.587, -20.761), (-45.915, -2.178, -21.190), (-11.463, -9.202, -20.923), (35.362, -3.094, -21.131)]
+                quath[] orientations = [(0.662732, 0, 0, 0.748857), (0.915890, 0, 0, 0.401428), (0.719574, 0, 0, 0.694416), (-0.255673, 0, 0, 0.966763), (-0.962675, 0, 0, 0.270660), (-0.272680, 0, 0, 0.962105)]
+                float3[] scales = [(1.776570, 1.776570, 1.776570), (1.583804, 1.583804, 1.583804), (1.849357, 1.849357, 1.849357), (1.495572, 1.495572, 1.495572), (1.715868, 1.715868, 1.715868), (1.543957, 1.543957, 1.543957)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_195107C659637770/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_bc_grass_02.nif -- Bitter Coast, 34,835 placements
+        # patch 20 units across, blades to z 10.61; NettleTall 34.3 tall natively,
+        # 1014 tris, scale 0.980 -> 1 instances sharing one geometry
+        over "mesh_3B853C24319FBE59" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(0.000, 0.000, -20.572)]
+                quath[] orientations = [(0.024946, 0, 0, 0.999689)]
+                float3[] scales = [(1.108922, 1.108922, 1.108922)]
+                int[] protoIndices = [0]
+                custom rel prototypes = </RootNode/meshes/mesh_3B853C24319FBE59/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/NettleTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_sol_grass_02b.nif -- Solstheim, 26,664 placements
+        # patch 129 units across, blades to z 37.46; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.645 -> 6 instances sharing one geometry
+        over "mesh_7D1A7AB9A0744A86" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-45.772, -48.168, -20.742), (-11.862, -34.096, -20.993), (34.255, -48.298, -21.053), (-46.207, 11.846, -21.090), (9.194, -12.594, -20.945), (39.586, 11.535, -20.963)]
+                quath[] orientations = [(-0.995977, 0, 0, 0.089606), (-0.353448, 0, 0, 0.935454), (-0.544014, 0, 0, 0.839076), (-0.219694, 0, 0, 0.975569), (-0.838085, 0, 0, 0.545539), (-0.401745, 0, 0, 0.915752)]
+                float3[] scales = [(1.864940, 1.864940, 1.864940), (1.658075, 1.658075, 1.658075), (1.608110, 1.608110, 1.608110), (1.578182, 1.578182, 1.578182), (1.697691, 1.697691, 1.697691), (1.682715, 1.682715, 1.682715)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_7D1A7AB9A0744A86/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ac_grass_03.nif -- Azura's Coast, 26,040 placements
+        # patch 65 units across, blades to z 3.53; FescueMedium 22.3 tall natively,
+        # 436 tris, scale 1.188 -> 4 instances sharing one geometry
+        over "mesh_747E3F7DA54E5EA4" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-14.007, -21.860, -22.756), (21.489, -10.335, -22.736), (-8.673, 9.779, -22.737), (14.635, 8.858, -22.770)]
+                quath[] orientations = [(-0.808725, 0, 0, 0.588188), (0.755826, 0, 0, 0.654772), (-0.093845, 0, 0, 0.995587), (-0.999772, 0, 0, 0.021364)]
+                float3[] scales = [(1.156056, 1.156056, 1.156056), (1.253109, 1.253109, 1.253109), (1.245857, 1.245857, 1.245857), (1.087484, 1.087484, 1.087484)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_747E3F7DA54E5EA4/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueMedium.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_ac_grass_04.nif -- Azura's Coast, 25,352 placements
+        # patch 31 units across, blades to z 22.01; NettleTall 34.3 tall natively,
+        # 1014 tris, scale 1.312 -> 1 instances sharing one geometry
+        over "mesh_207E1C44A3418035" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(0.000, 0.000, -19.708)]
+                quath[] orientations = [(-0.880625, 0, 0, 0.473813)]
+                float3[] scales = [(1.503226, 1.503226, 1.503226)]
+                int[] protoIndices = [0]
+                custom rel prototypes = </RootNode/meshes/mesh_207E1C44A3418035/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/NettleTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_01_01.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 80 units across, blades to z 24.49; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.292 -> 4 instances sharing one geometry
+        over "mesh_8BC81310D71E9283" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-25.881, -20.027, -21.225), (7.816, -23.205, -21.547), (-25.539, 11.264, -21.595), (17.799, 25.535, -21.228)]
+                quath[] orientations = [(0.994142, 0, 0, 0.108086), (-0.852249, 0, 0, 0.523136), (0.879480, 0, 0, 0.475936), (0.667276, 0, 0, 0.744811)]
+                float3[] scales = [(1.465972, 1.465972, 1.465972), (1.200283, 1.200283, 1.200283), (1.160418, 1.160418, 1.160418), (1.464040, 1.464040, 1.464040)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_8BC81310D71E9283/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_01_02.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 131 units across, blades to z 38.42; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.671 -> 6 instances sharing one geometry
+        over "mesh_B4D5B0B38BD4BBA0" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-48.942, -41.799, -21.220), (-10.153, -28.725, -20.863), (28.868, -49.976, -21.229), (-34.400, -4.350, -21.269), (7.605, 1.493, -21.177), (38.927, -4.028, -21.230)]
+                quath[] orientations = [(0.157547, 0, 0, 0.987511), (0.746429, 0, 0, 0.665465), (0.077962, 0, 0, 0.996956), (-0.282684, 0, 0, 0.959213), (-0.531055, 0, 0, 0.847337), (-0.921967, 0, 0, 0.387268)]
+                float3[] scales = [(1.470094, 1.470094, 1.470094), (1.764992, 1.764992, 1.764992), (1.463038, 1.463038, 1.463038), (1.430355, 1.430355, 1.430355), (1.505764, 1.505764, 1.505764), (1.462391, 1.462391, 1.462391)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_B4D5B0B38BD4BBA0/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_01_03.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 208 units across, blades to z 45.81; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.873 -> 12 instances sharing one geometry
+        over "mesh_5E00899139A9885A" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-77.583, -69.041, -20.402), (-33.881, -62.298, -20.840), (35.984, -64.045, -20.406), (51.438, -52.261, -20.812), (-55.186, -21.292, -20.730), (-16.459, -14.299, -20.772), (30.929, -17.109, -20.485), (63.055, -16.080, -20.775), (-76.138, 34.316, -20.618), (-15.043, 17.107, -20.556), (22.503, 22.017, -20.703), (53.737, 18.259, -20.602)]
+                quath[] orientations = [(-0.814348, 0, 0, 0.580377), (-0.347360, 0, 0, 0.937732), (-0.889956, 0, 0, 0.456046), (-0.905978, 0, 0, 0.423324), (-0.021321, 0, 0, 0.999773), (-0.828627, 0, 0, 0.559801), (-0.206640, 0, 0, 0.978417), (-0.262396, 0, 0, 0.964960), (-0.794721, 0, 0, 0.606975), (0.325450, 0, 0, 0.945559), (-0.313382, 0, 0, 0.949627), (-0.717776, 0, 0, 0.696274)]
+                float3[] scales = [(2.146075, 2.146075, 2.146075), (1.784657, 1.784657, 1.784657), (2.143190, 2.143190, 2.143190), (1.807384, 1.807384, 1.807384), (1.875308, 1.875308, 1.875308), (1.840356, 1.840356, 1.840356), (2.077760, 2.077760, 2.077760), (1.838380, 1.838380, 1.838380), (1.967429, 1.967429, 1.967429), (2.019194, 2.019194, 2.019194), (1.897531, 1.897531, 1.897531), (1.980919, 1.980919, 1.980919)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_5E00899139A9885A/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_03_01.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 75 units across, blades to z 24.60; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.295 -> 4 instances sharing one geometry
+        over "mesh_08CD60CE0554437B" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-26.414, -19.200, -21.443), (20.857, -12.406, -21.633), (-4.837, 18.853, -21.390), (22.429, 15.598, -21.241)]
+                quath[] orientations = [(-0.244608, 0, 0, 0.969622), (0.543350, 0, 0, 0.839506), (-0.953696, 0, 0, 0.300773), (0.660050, 0, 0, 0.751222)]
+                float3[] scales = [(1.286462, 1.286462, 1.286462), (1.129376, 1.129376, 1.129376), (1.330044, 1.330044, 1.330044), (1.452753, 1.452753, 1.452753)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_08CD60CE0554437B/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_03_02.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 147 units across, blades to z 40.24; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.721 -> 8 instances sharing one geometry
+        over "mesh_55F7274F09039143" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-43.528, -49.540, -20.842), (-7.889, -54.038, -21.153), (39.328, -35.937, -20.767), (-28.674, -4.905, -20.968), (-3.223, -9.209, -20.919), (53.844, -6.937, -21.015), (-44.177, 55.754, -20.612), (12.508, 50.236, -20.994)]
+                quath[] orientations = [(-0.840478, 0, 0, 0.541845), (0.759043, 0, 0, 0.651040), (0.995890, 0, 0, 0.090567), (-0.693932, 0, 0, 0.720041), (0.586393, 0, 0, 0.810027), (-0.991724, 0, 0, 0.128388), (-0.730837, 0, 0, 0.682552), (-0.012074, 0, 0, 0.999927)]
+                float3[] scales = [(1.782601, 1.782601, 1.782601), (1.525423, 1.525423, 1.525423), (1.844643, 1.844643, 1.844643), (1.678899, 1.678899, 1.678899), (1.718977, 1.718977, 1.718977), (1.639567, 1.639567, 1.639567), (1.972455, 1.972455, 1.972455), (1.657144, 1.657144, 1.657144)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_55F7274F09039143/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_03_03.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 220 units across, blades to z 47.45; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.917 -> 12 instances sharing one geometry
+        over "mesh_908CFCD9FA8C9055" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-61.459, -73.924, -20.826), (-29.123, -80.188, -20.914), (32.046, -66.858, -20.595), (55.627, -69.311, -20.942), (-59.810, -22.245, -21.018), (-16.646, -10.065, -20.622), (29.955, -10.231, -20.693), (69.221, -37.159, -20.760), (-81.117, 8.187, -20.530), (-7.060, 11.709, -20.533), (15.270, 24.447, -20.350), (68.253, 16.601, -20.665)]
+                quath[] orientations = [(0.999837, 0, 0, 0.018058), (0.426118, 0, 0, 0.904668), (0.821293, 0, 0, 0.570506), (-0.209495, 0, 0, 0.977810), (0.379427, 0, 0, 0.925222), (-0.999943, 0, 0, 0.010631), (-0.883042, 0, 0, 0.469293), (-0.989968, 0, 0, 0.141293), (-0.995203, 0, 0, 0.097833), (-0.517546, 0, 0, 0.855655), (0.732592, 0, 0, 0.680668), (0.988008, 0, 0, 0.154403)]
+                float3[] scales = [(1.795800, 1.795800, 1.795800), (1.723611, 1.723611, 1.723611), (1.987002, 1.987002, 1.987002), (1.700441, 1.700441, 1.700441), (1.637389, 1.637389, 1.637389), (1.964204, 1.964204, 1.964204), (1.905679, 1.905679, 1.905679), (1.850716, 1.850716, 1.850716), (2.040722, 2.040722, 2.040722), (2.038380, 2.038380, 2.038380), (2.188792, 2.188792, 2.188792), (1.928530, 1.928530, 1.928530)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_908CFCD9FA8C9055/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_04_01.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 190 units across, blades to z 46.99; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.905 -> 10 instances sharing one geometry
+        over "mesh_1D15285012DC07E8" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-56.586, -47.072, -20.625), (-30.190, -74.439, -20.538), (11.132, -58.297, -20.670), (67.636, -60.314, -20.694), (-52.868, -17.285, -20.469), (-30.787, -11.060, -20.506), (21.424, -8.805, -20.674), (63.438, -18.203, -20.689), (-55.272, 8.120, -20.424), (-16.017, 14.247, -20.617)]
+                quath[] orientations = [(-0.824458, 0, 0, 0.565923), (0.024374, 0, 0, 0.999703), (-0.764944, 0, 0, 0.644097), (-0.786980, 0, 0, 0.616979), (-0.436905, 0, 0, 0.899508), (0.581201, 0, 0, 0.813760), (-0.419861, 0, 0, 0.907588), (0.059178, 0, 0, 0.998247), (-0.158943, 0, 0, 0.987288), (-0.051373, 0, 0, 0.998680)]
+                float3[] scales = [(1.961752, 1.961752, 1.961752), (2.034228, 2.034228, 2.034228), (1.924709, 1.924709, 1.924709), (1.904887, 1.904887, 1.904887), (2.091108, 2.091108, 2.091108), (2.060387, 2.060387, 2.060387), (1.921498, 1.921498, 1.921498), (1.909332, 1.909332, 1.909332), (2.127630, 2.127630, 2.127630), (1.968324, 1.968324, 1.968324)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_1D15285012DC07E8/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_05_01.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 194 units across, blades to z 47.29; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.913 -> 11 instances sharing one geometry
+        over "mesh_0C7BFABA1596C408" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-47.584, -60.719, -20.806), (-17.059, -49.136, -20.443), (17.733, -53.057, -20.976), (56.203, -52.938, -20.984), (-50.337, -26.699, -20.739), (-16.359, -14.120, -20.709), (12.063, -27.276, -20.987), (61.057, -31.854, -20.391), (-49.445, 16.804, -20.568), (-26.964, 25.457, -20.900), (13.411, 13.845, -20.654)]
+                quath[] orientations = [(0.333082, 0, 0, 0.942898), (-0.489148, 0, 0, 0.872201), (-0.801389, 0, 0, 0.598144), (0.741545, 0, 0, 0.670903), (0.889843, 0, 0, 0.456267), (-0.977341, 0, 0, 0.211669), (-0.362930, 0, 0, 0.931816), (-0.695002, 0, 0, 0.719008), (0.867040, 0, 0, 0.498238), (-0.977935, 0, 0, 0.208911), (-0.701691, 0, 0, 0.712481)]
+                float3[] scales = [(1.812816, 1.812816, 1.812816), (2.112427, 2.112427, 2.112427), (1.672159, 1.672159, 1.672159), (1.665442, 1.665442, 1.665442), (1.868174, 1.868174, 1.868174), (1.892288, 1.892288, 1.892288), (1.662610, 1.662610, 1.662610), (2.155610, 2.155610, 2.155610), (2.008739, 2.008739, 2.008739), (1.734471, 1.734471, 1.734471), (1.937967, 1.937967, 1.937967)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_0C7BFABA1596C408/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_dy_01_02.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 134 units across, blades to z 37.41; FescueDryTall 32.9 tall natively,
+        # 773 tris, scale 1.834 -> 6 instances sharing one geometry
+        over "mesh_0580617B90B8BBC0" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-46.066, -25.329, -20.027), (-10.295, -48.533, -19.819), (27.668, -29.273, -19.212), (-29.165, 2.390, -20.050), (7.945, 2.278, -19.204), (33.727, 10.142, -19.416)]
+                quath[] orientations = [(0.810067, 0, 0, 0.586337), (-0.910028, 0, 0, 0.414546), (0.171367, 0, 0, 0.985207), (-0.554499, 0, 0, 0.832185), (-0.849809, 0, 0, 0.527091), (-0.893400, 0, 0, 0.449261)]
+                float3[] scales = [(1.619804, 1.619804, 1.619804), (1.733532, 1.733532, 1.733532), (2.064191, 2.064191, 2.064191), (1.607531, 1.607531, 1.607531), (2.068181, 2.068181, 2.068181), (1.952874, 1.952874, 1.952874)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_0580617B90B8BBC0/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_dy_01_03.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 211 units across, blades to z 42.01; FescueDryTall 32.9 tall natively,
+        # 773 tris, scale 1.974 -> 10 instances sharing one geometry
+        over "mesh_C099466563C7BEC0" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-60.095, -52.083, -19.871), (-30.048, -60.582, -19.164), (18.569, -60.647, -19.630), (67.628, -70.394, -19.188), (-76.036, -8.555, -19.082), (-37.509, -7.316, -18.844), (27.316, -15.598, -19.846), (73.892, -28.714, -19.206), (-75.138, 15.768, -19.483), (-18.163, 9.453, -19.527)]
+                quath[] orientations = [(-0.916387, 0, 0, 0.400294), (0.125653, 0, 0, 0.992074), (-0.306968, 0, 0, 0.951720), (-0.443068, 0, 0, 0.896488), (-0.082168, 0, 0, 0.996618), (-0.843913, 0, 0, 0.536480), (0.972588, 0, 0, 0.232533), (-0.255909, 0, 0, 0.966701), (-0.991024, 0, 0, 0.133683), (0.975841, 0, 0, 0.218483)]
+                float3[] scales = [(1.705102, 1.705102, 1.705102), (2.090273, 2.090273, 2.090273), (1.836233, 1.836233, 1.836233), (2.077096, 2.077096, 2.077096), (2.135024, 2.135024, 2.135024), (2.264356, 2.264356, 2.264356), (1.718462, 1.718462, 1.718462), (2.067526, 2.067526, 2.067526), (1.916161, 1.916161, 1.916161), (1.892348, 1.892348, 1.892348)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_C099466563C7BEC0/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_f_01_01.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 188 units across, blades to z 31.02; FescueWithFlowers 29.6 tall natively,
+        # 1897 tris, scale 1.823 -> 4 instances sharing one geometry
+        over "mesh_4FA909E1623BD24A" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-50.912, -51.444, -22.652), (64.270, -52.552, -22.638), (-18.849, 32.552, -22.648), (58.463, 44.668, -22.643)]
+                quath[] orientations = [(-0.017690, 0, 0, 0.999844), (-0.347628, 0, 0, 0.937633), (0.991527, 0, 0, 0.129899), (-0.937855, 0, 0, 0.347028)]
+                float3[] scales = [(1.887049, 1.887049, 1.887049), (1.965737, 1.965737, 1.965737), (1.912283, 1.912283, 1.912283), (1.939301, 1.939301, 1.939301)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_4FA909E1623BD24A/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueWithFlowers.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_s_01_02.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 219 units across, blades to z 47.80; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.927 -> 12 instances sharing one geometry
+        over "mesh_C3DF7FD73F935913" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-80.456, -79.976, -20.941), (-13.893, -84.010, -20.615), (23.543, -75.308, -20.437), (81.009, -69.195, -20.942), (-77.209, -15.065, -20.804), (-14.862, -33.360, -20.553), (18.659, -27.186, -20.489), (79.261, -7.011, -20.690), (-59.963, 28.612, -20.716), (-26.458, 24.509, -20.613), (19.141, 21.928, -20.939), (77.742, 30.993, -20.471)]
+                quath[] orientations = [(-0.859386, 0, 0, 0.511327), (0.961468, 0, 0, 0.274917), (-0.614053, 0, 0, 0.789264), (-0.063979, 0, 0, 0.997951), (-0.286534, 0, 0, 0.958070), (-0.101632, 0, 0, 0.994822), (0.178152, 0, 0, 0.984003), (-0.924329, 0, 0, 0.381597), (0.674885, 0, 0, 0.737923), (-0.525040, 0, 0, 0.851077), (-0.708298, 0, 0, 0.705913), (-0.291091, 0, 0, 0.956695)]
+                float3[] scales = [(1.700825, 1.700825, 1.700825), (1.970031, 1.970031, 1.970031), (2.117226, 2.117226, 2.117226), (1.699828, 1.699828, 1.699828), (1.814478, 1.814478, 1.814478), (2.021419, 2.021419, 2.021419), (2.074376, 2.074376, 2.074376), (1.908371, 1.908371, 1.908371), (1.886580, 1.886580, 1.886580), (1.972143, 1.972143, 1.972143), (1.702811, 1.702811, 1.702811), (2.089117, 2.089117, 2.089117)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_C3DF7FD73F935913/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_s_02_02.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 214 units across, blades to z 47.76; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.925 -> 12 instances sharing one geometry
+        over "mesh_1602FBC274B8FD51" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-70.941, -77.187, -20.938), (-22.956, -77.651, -20.439), (27.746, -52.837, -20.363), (56.625, -63.507, -20.742), (-78.921, -20.903, -20.335), (-38.469, -26.176, -20.929), (14.101, -24.458, -20.345), (77.869, -16.310, -20.396), (-64.104, 31.927, -20.648), (-12.550, 36.020, -20.788), (29.769, 37.496, -20.867), (58.031, 18.069, -20.472)]
+                quath[] orientations = [(0.503338, 0, 0, 0.864090), (0.672591, 0, 0, 0.740015), (-0.414343, 0, 0, 0.910121), (0.728863, 0, 0, 0.684660), (-0.990552, 0, 0, 0.137134), (0.094461, 0, 0, 0.995529), (-0.999998, 0, 0, 0.001748), (0.998526, 0, 0, 0.054274), (0.011921, 0, 0, 0.999929), (0.184549, 0, 0, 0.982823), (0.734742, 0, 0, 0.678346), (-0.568504, 0, 0, 0.822680)]
+                float3[] scales = [(1.703199, 1.703199, 1.703199), (2.115963, 2.115963, 2.115963), (2.178331, 2.178331, 2.178331), (1.865603, 1.865603, 1.865603), (2.201830, 2.201830, 2.201830), (1.710862, 1.710862, 1.710862), (2.193198, 2.193198, 2.193198), (2.151288, 2.151288, 2.151288), (1.943045, 1.943045, 1.943045), (1.826928, 1.826928, 1.826928), (1.761879, 1.761879, 1.761879), (2.088548, 2.088548, 2.088548)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_1602FBC274B8FD51/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_s_05_03.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 228 units across, blades to z 58.94; FescueTall 36.7 tall natively,
+        # 627 tris, scale 2.230 -> 11 instances sharing one geometry
+        over "mesh_FA5C18191665CFCC" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-72.967, -81.272, -20.557), (-20.813, -60.131, -20.453), (13.277, -76.437, -20.691), (68.485, -56.746, -19.937), (-66.208, -34.262, -20.097), (-20.928, -12.550, -19.990), (16.612, -27.654, -20.692), (65.822, -39.708, -20.201), (-63.242, 19.848, -19.932), (-13.047, 11.044, -20.408), (19.823, 25.683, -19.906)]
+                quath[] orientations = [(0.963144, 0, 0, 0.268988), (-0.728354, 0, 0, 0.685201), (-0.429962, 0, 0, 0.902847), (-0.514589, 0, 0, 0.857437), (-0.999541, 0, 0, 0.030295), (0.988796, 0, 0, 0.149275), (0.694254, 0, 0, 0.719730), (0.668876, 0, 0, 0.743374), (0.531402, 0, 0, 0.847120), (0.950863, 0, 0, 0.309612), (-0.192328, 0, 0, 0.981331)]
+                float3[] scales = [(2.018345, 2.018345, 2.018345), (2.104135, 2.104135, 2.104135), (1.907179, 1.907179, 1.907179), (2.530408, 2.530408, 2.530408), (2.397937, 2.397937, 2.397937), (2.486264, 2.486264, 2.486264), (1.906964, 1.906964, 1.906964), (2.311948, 2.311948, 2.311948), (2.534374, 2.534374, 2.534374), (2.141355, 2.141355, 2.141355), (2.555759, 2.555759, 2.555759)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_FA5C18191665CFCC/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_s_med_02.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 196 units across, blades to z 54.24; FescueTall 36.7 tall natively,
+        # 627 tris, scale 2.102 -> 9 instances sharing one geometry
+        over "mesh_F27802ED2321719B" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-66.108, -63.231, -20.715), (7.607, -71.425, -20.776), (38.645, -42.131, -20.740), (-47.753, -19.134, -20.106), (13.481, 2.968, -20.452), (55.890, -9.215, -20.805), (-36.483, 59.123, -20.689), (10.762, 44.460, -20.684), (72.191, 56.433, -20.218)]
+                quath[] orientations = [(0.600191, 0, 0, 0.799857), (0.140211, 0, 0, 0.990122), (0.999226, 0, 0, 0.039343), (0.447573, 0, 0, 0.894247), (0.876449, 0, 0, 0.481495), (-0.690948, 0, 0, 0.722905), (-0.344652, 0, 0, 0.938731), (0.951372, 0, 0, 0.308045), (0.086966, 0, 0, 0.996211)]
+                float3[] scales = [(1.887226, 1.887226, 1.887226), (1.837531, 1.837531, 1.837531), (1.867108, 1.867108, 1.867108), (2.390815, 2.390815, 2.390815), (2.105200, 2.105200, 2.105200), (1.813643, 1.813643, 1.813643), (1.909235, 1.909235, 1.909235), (1.913467, 1.913467, 1.913467), (2.298359, 2.298359, 2.298359)]
+                int[] protoIndices = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_F27802ED2321719B/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_s_sm_01.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 91 units across, blades to z 40.40; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.725 -> 4 instances sharing one geometry
+        over "mesh_1FA435624E2A299A" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-12.816, -22.983, -20.626), (30.669, -23.872, -21.217), (-22.995, 27.959, -20.798), (18.324, 12.046, -21.093)]
+                quath[] orientations = [(0.993478, 0, 0, 0.114028), (-0.886987, 0, 0, 0.461794), (-0.867098, 0, 0, 0.498138), (0.880824, 0, 0, 0.473443)]
+                float3[] scales = [(1.961403, 1.961403, 1.961403), (1.472708, 1.472708, 1.472708), (1.819266, 1.819266, 1.819266), (1.575253, 1.575253, 1.575253)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_1FA435624E2A299A/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # sky_flora_gs_s_sm_05.nif -- Skyrim (Home of the Nords), 0 placements
+        # patch 82 units across, blades to z 38.78; FescueTall 36.7 tall natively,
+        # 627 tris, scale 1.681 -> 4 instances sharing one geometry
+        over "mesh_FDE08266911D04FB" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(-27.544, -14.585, -21.153), (18.107, -20.868, -21.209), (-14.323, 23.685, -20.838), (18.915, 8.988, -21.154)]
+                quath[] orientations = [(-0.357383, 0, 0, 0.933958), (-0.208050, 0, 0, 0.978118), (0.241381, 0, 0, 0.970430), (0.999185, 0, 0, 0.040356)]
+                float3[] scales = [(1.525849, 1.525849, 1.525849), (1.479835, 1.479835, 1.479835), (1.785667, 1.785667, 1.785667), (1.524727, 1.524727, 1.524727)]
+                int[] protoIndices = [0, 0, 0, 0]
+                custom rel prototypes = </RootNode/meshes/mesh_FDE08266911D04FB/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+    }
+}

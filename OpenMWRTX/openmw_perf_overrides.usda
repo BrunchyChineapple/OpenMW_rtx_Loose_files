@@ -1,0 +1,75 @@
+#usda 1.0
+(
+    customLayerData = {
+        string lightspeed_game_name = "RTX Remix (OpenMW)"
+        string lightspeed_layer_type = "replacement"
+    }
+    timeCodesPerSecond = 24
+    upAxis = "Z"
+)
+
+# Performance overrides: geometry whose cost is out of all proportion to what it contributes.
+#
+# Written by perflayer.py on 2026-08-09 10:12. Every figure below is measured from the composed stage, not
+# estimated. Found by the analysis in BrunchyChineapple/Morrowind-RTX-Remix-source#2, which is closed because
+# the terrain-anchor engine change it depended on was closed; these two findings stand on their own.
+#
+# Must sublayer ahead of mge_scatter_baked.usda and morrowind_pack.usda, which carry the opinions being
+# overridden. Earlier sublayers win.
+
+over "RootNode"
+{
+    over "ScatterBrush"
+    {
+        over "MgeBaked"
+        {
+            # 1,914,749 triangles, 38 meshes
+            over "cattail_plant_3d_model_cm2_m9_1F22A433" (
+                active = false
+            )
+            {
+            }
+            # 1,914,749 triangles, 38 meshes
+            over "cattail_plant_3d_model_cm2_m9_2A05C615" (
+                active = false
+            )
+            {
+            }
+            # 1,914,749 triangles, 38 meshes
+            over "cattail_plant_3d_model_cm2_m9_782FA153" (
+                active = false
+            )
+            {
+            }
+            # 1,914,749 triangles, 38 meshes
+            over "cattail_plant_3d_model_cm2_m9_F6EC0973" (
+                active = false
+            )
+            {
+            }
+        }
+    }
+
+    over "meshes"
+    {
+        # Bald Cypress: 4,383,084 triangles of clover and hair-card moss.
+        over "mesh_C4C05D2CF01AB815"
+        {
+            over "BaldCypress_0"
+            {
+                # 2,282,108 triangles
+                over "Clovers" (
+                    active = false
+                )
+                {
+                }
+                # 2,100,976 triangles
+                over "BarkMossHair" (
+                    active = false
+                )
+                {
+                }
+            }
+        }
+    }
+}

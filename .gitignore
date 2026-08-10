@@ -1,0 +1,30 @@
+# This repository is text only. The asset hierarchy beside these layers runs to tens of gigabytes, and the
+# scatter kit and capture packs are third-party content that is not ours to redistribute -- so the directories
+# that hold them are excluded by name rather than left to discipline.
+assets/
+materials/
+EManMorrowind_RTX/
+NVMorrowind_RTX/
+David_Morrowind_RTX/
+.thumbs/
+deps/
+
+# Layers derived from third-party packs. openmw_grass.usda and openmw_perf_overrides.usda are ours and are
+# tracked; these are not.
+mge_scatter_baked.usda
+mge_scatter_toolkit.usda
+morrowind_pack.usda
+NV_MWRTX_demo.usda
+
+# Captures, dumps and logs.
+*.nv-gpudmp
+*_gpucrash_state.log
+*_gpucrash_state.bin
+*.log
+crashdumps/
+
+# Timestamped backups the tools write next to whatever they edit.
+*.bak
+
+__pycache__/
+*.pyc
