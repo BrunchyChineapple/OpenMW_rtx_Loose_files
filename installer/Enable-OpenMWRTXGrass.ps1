@@ -3,14 +3,18 @@
 param(
     [Parameter(Mandatory)][string] $AssetPack,
     [string] $InstallRoot = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\OpenMW-RTX'),
-    [string] $LayerPath = (Join-Path (Split-Path $PSScriptRoot -Parent) 'OpenMWRTX\openmw_grass.usda')
+    [string] $LayerPath
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-$besideScript = Join-Path $PSScriptRoot 'openmw_grass.usda'
-if (!$PSBoundParameters.ContainsKey('LayerPath') -and (Test-Path -LiteralPath $besideScript -PathType Leaf)) {
-    $LayerPath = $besideScript
+if (!$LayerPath) {
+    $besideScript = Join-Path $PSScriptRoot 'openmw_grass.usda'
+    $LayerPath = if (Test-Path -LiteralPath $besideScript -PathType Leaf) {
+        $besideScript
+    } else {
+        Join-Path (Split-Path $PSScriptRoot -Parent) 'OpenMWRTX\openmw_grass.usda'
+    }
 }
 $marker = Join-Path $InstallRoot '.openmw-rtx-install'
 if (!(Test-Path -LiteralPath $marker -PathType Leaf) -or

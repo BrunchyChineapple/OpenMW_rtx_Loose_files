@@ -3,7 +3,9 @@
 param(
     [string] $Morrowind,
     [string] $InstallRoot = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\OpenMW-RTX'),
-    [string] $ManifestPath = (Join-Path $PSScriptRoot 'release.json')
+    [string] $ManifestPath,
+    [switch] $OfferGrass,
+    [switch] $WithGrass
 )
 
 Set-StrictMode -Version Latest
@@ -75,6 +77,27 @@ function Write-InstallFile {
     } finally { [IO.File]::Delete($pending) }
 }
 
+function New-InstallStage {
+    param([string] $Versions)
+
+    $path = Join-Path $Versions ('.install-' + [guid]::NewGuid().ToString('N'))
+    [IO.Directory]::CreateDirectory($path) | Out-Null
+    $path
+}
+
+function Confirm-GrassDownload {
+    Add-Type -AssemblyName System.Windows.Forms
+    $answer = [Windows.Forms.MessageBox]::Show(
+        "Download the optional grass replacement pack? You choose which groundcover plugins to enable in your OpenMW RTX profile.",
+        'OpenMW RTX setup',
+        [Windows.Forms.MessageBoxButtons]::YesNo,
+        [Windows.Forms.MessageBoxIcon]::Question,
+        [Windows.Forms.MessageBoxDefaultButton]::Button2
+    )
+    $answer -eq [Windows.Forms.DialogResult]::Yes
+}
+
+if (!$ManifestPath) { $ManifestPath = Join-Path $PSScriptRoot 'release.json' }
 $ManifestPath = (Get-Item -LiteralPath $ManifestPath).FullName
 $manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
 if ($manifest.schema -ne 1) { throw 'This installer requires a version 1 release manifest.' }
@@ -83,6 +106,8 @@ foreach ($asset in $manifest.engine, $manifest.remix) {
         throw 'Each release component needs a download, SHA-256 checksum, and source commit.'
     }
 }
+$grass = if ($manifest.PSObject.Properties['grass']) { $manifest.grass }
+if ($WithGrass -and !$grass) { throw 'This release manifest does not include the optional grass pack.' }
 $InstallRoot = [IO.Path]::GetFullPath($InstallRoot)
 $marker = Join-Path $InstallRoot '.openmw-rtx-install'
 $profile = Join-Path $InstallRoot 'Profile'
@@ -112,8 +137,7 @@ try {
     $id = ('{0}-{1}' -f $manifest.engine.sha256.Substring(0, 16), $manifest.remix.sha256.Substring(0, 16)).ToLowerInvariant()
     $version = Join-Path $versions $id
     if (!(Test-Path -LiteralPath $version)) {
-        $stage = Join-Path $versions ('.install-' + [guid]::NewGuid().ToString('N'))
-        [IO.Directory]::CreateDirectory($stage) | Out-Null
+        $stage = New-InstallStage $versions
         $payload = Join-Path $stage 'Payload'
         [IO.Directory]::CreateDirectory($payload) | Out-Null
         foreach ($part in @(
@@ -165,6 +189,35 @@ if errorlevel 1 pause
     Write-Host "Installed OpenMW RTX in $InstallRoot"
     Write-Host "Launch with $(Join-Path $InstallRoot 'OpenMW RTX.cmd')"
     Write-Host "Profile and mods are in $profile"
+
+    if ($grass -and ($OfferGrass -or $WithGrass)) {
+        $grassFolder = Join-Path $profile 'rtx-remix\mods\OpenMWGrass'
+        if (Test-Path -LiteralPath $grassFolder) {
+            Write-Host "Kept your existing grass folder at $grassFolder"
+        } elseif ($WithGrass -or (Confirm-GrassDownload)) {
+            try {
+                if (!$grass.source -or $grass.sha256 -notmatch '^[0-9a-f]{64}$') {
+                    throw 'The grass pack needs a download and SHA-256 checksum in the release manifest.'
+                }
+                if (!$stage) { $stage = New-InstallStage $versions }
+                Write-Host 'Downloading the optional grass pack...'
+                $zip = Join-Path $stage 'Grass.zip'
+                Get-ReleaseArchive $grass 'OpenMW_rtx_Loose_files' $zip
+                $unpacked = Join-Path $stage 'Grass'
+                [IO.Compression.ZipFile]::ExtractToDirectory($zip, $unpacked)
+                $source = Join-Path $unpacked 'OpenMWGrass'
+                if (!(Test-Path -LiteralPath (Join-Path $source 'mod.usda') -PathType Leaf) -or
+                    !(Test-Path -LiteralPath (Join-Path $source 'EManMorrowind_RTX') -PathType Container)) {
+                    throw 'The grass archive is missing its layer or asset folder.'
+                }
+                [IO.Directory]::Move($source, $grassFolder)
+                Write-Host "Installed the optional grass pack in $grassFolder"
+                Write-Host 'Enable your chosen groundcover plugins in your OpenMW RTX profile.'
+            } catch {
+                throw "OpenMW RTX is ready to launch. The optional grass pack failed to install. $($_.Exception.Message)"
+            }
+        }
+    }
 } finally {
     if ($stage -and (Test-Path -LiteralPath $stage)) {
         $resolved = (Resolve-Path -LiteralPath $stage).Path

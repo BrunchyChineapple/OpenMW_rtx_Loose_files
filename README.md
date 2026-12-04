@@ -11,11 +11,13 @@ Use Windows x64 with an RTX-capable NVIDIA GPU and the
 The preview was built from fresh Windows checkouts and tested through a base-game start in Seyda
 Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
 
-1. Download and extract `openmw-rtx-setup-win-x64.zip` from the [OpenMW RTX releases](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.2/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    The installer checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the two x64
    archives pinned in the release manifest.
-3. Run **OpenMW RTX.cmd** in `%LOCALAPPDATA%\Programs\OpenMW-RTX`. The installer prints the path.
+3. Choose whether to download the optional grass pack. The default is **No**. Run setup again if
+   you decide to add the pack later.
+4. Run **OpenMW RTX.cmd** in `%LOCALAPPDATA%\Programs\OpenMW-RTX`. The installer prints the path.
 
 The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
 `Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.
@@ -117,10 +119,12 @@ missing sublayer and carry on, so a partial set still loads.
 The base build uses OpenMW's water geometry with a translucent Remix water material. It can render
 water with the base game data.
 
-[Download the optional grass add-on](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.1/openmw-rtx-grass-addon.zip)
-and extract it to `Profile\rtx-remix\mods` in your OpenMW RTX installation. The extracted layer
-should be at `Profile\rtx-remix\mods\OpenMWGrass\mod.usda`. The ZIP contains this project's placement
-layer and mesh hashes, plus E-Man's ten grass prototypes and their dependencies, included with permission.
+Choose **Yes** at the end of setup to install the pack, or add `-WithGrass` when running
+`Install-OpenMW-RTX.ps1` from PowerShell. The layer goes in
+`Profile\rtx-remix\mods\OpenMWGrass\mod.usda`. Existing OpenMWGrass folders are preserved.
+You can also [download the pack separately](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.1/openmw-rtx-grass-addon.zip)
+and extract it to `Profile\rtx-remix\mods`. The ZIP contains this project's placement layer and mesh
+hashes, plus E-Man's ten grass prototypes and their dependencies, included with permission.
 
 In `Profile\settings.cfg`, set `enabled = true` under `[Groundcover]`. Choose your own
 `groundcover=` plugins in `Profile\openmw.cfg`. Existing replacements apply when the mesh hashes match.
