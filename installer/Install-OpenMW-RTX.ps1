@@ -100,7 +100,7 @@ function Set-RTXPreviewDefaults {
     $defaults = [ordered] @{
         # Cover near terrain as well as distant chunks. OpenMW's minimum Morrowind chunk size is 1/8 cell.
         Terrain = [ordered] @{ 'composite map level' = '-3'; 'composite map resolution' = '512' }
-        Remix = [ordered] @{ 'terrain composite' = 'true'; 'cull margin' = '3072' }
+        Remix = [ordered] @{ 'terrain composite' = 'true'; 'cull margin' = '3072'; 'fog end transmittance' = '0.72' }
     }
     $changed = $false
     foreach ($section in $defaults.Keys) {
@@ -137,6 +137,16 @@ function Set-RTXWeatherDefaults {
         'rtx.volumetrics.fogAmbientBrightness' = '1'
         'rtx.volumetrics.fogDensityDecoupleFromColor' = 'True'
         'rtx.volumetrics.fogDensityReferenceTransmittance' = '0.8'
+        'rtx.weather.followGame' = 'True'
+        # Remix resolves this setting relative to Versions/<release>/Engine.
+        'rtx.weather.presetDirectory' = '../../../Profile/rtx-remix/weather'
+        'rtx.atmosphere.timeCycleEnable' = 'False'
+        'rtx.atmosphere.realMoonEnabled' = 'False'
+        'rtx.atmosphere.moon0.angularDiameter' = '3.5'
+        'rtx.atmosphere.moon1.angularDiameter' = '10.0'
+        'rtx.atmosphere.moon0.color' = '0.4, 0.4, 0.4'
+        'rtx.atmosphere.moon1.color' = '0.08, 0.08, 0.08'
+        'rtx.atmosphere.nightGainStops' = '8'
     }
     $missing = foreach ($key in $defaults.Keys) {
         if ($config -notmatch ('(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=')) {
@@ -146,6 +156,55 @@ function Set-RTXWeatherDefaults {
     if ($missing) {
         Write-InstallFile $Path ($config.TrimEnd("`r", "`n") + "`r`n" + ($missing -join "`r`n") + "`r`n")
     }
+}
+
+function Install-WeatherPresets {
+    param([string] $Profile)
+
+    $target = Join-Path $Profile 'rtx-remix\weather'
+    [IO.Directory]::CreateDirectory($target) | Out-Null
+    foreach ($preset in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'weather') -Filter '*.conf' -File)) {
+        $path = Join-Path $target $preset.Name
+        if (!(Test-Path -LiteralPath $path)) { Write-InstallFile $path ([IO.File]::ReadAllText($preset.FullName)) }
+    }
+}
+
+function Find-MorrowindArchive {
+    param([string] $Data, [string] $Config)
+
+    if ($Data) { return Join-Path $Data 'Morrowind.bsa' }
+    foreach ($line in [IO.File]::ReadLines($Config)) {
+        if ($line -notmatch '^[ \t]*data[ \t]*=[ \t]*(.+?)[ \t]*$') { continue }
+        $folder = $Matches[1].Trim('"').Replace('&&', '&')
+        if (![IO.Path]::IsPathRooted($folder)) { $folder = Join-Path (Split-Path -Parent $Config) $folder }
+        $archive = Join-Path $folder 'Morrowind.bsa'
+        if (Test-Path -LiteralPath $archive -PathType Leaf) { return $archive }
+    }
+    throw 'Could not find Morrowind.bsa in the RTX profile. Run setup with -Morrowind and the path to your game.'
+}
+
+function Install-MoonMaps {
+    param([string] $Profile, [string] $Data, [string] $Config, [string] $Engine, [string] $Stage)
+
+    $target = Join-Path $Profile 'rtx-remix\nightsky'
+    [IO.Directory]::CreateDirectory($target) | Out-Null
+    $maps = [ordered] @{ 'moon_game0.bin' = 'tx_secunda_full.dds'; 'moon_game1.bin' = 'tx_masser_full.dds' }
+    $missing = @($maps.Keys | Where-Object { !(Test-Path -LiteralPath (Join-Path $target $_) -PathType Leaf) })
+    if (!$missing.Count) { return }
+    if (!('OpenMWMoonMap' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'New-OpenMWMoonMap.cs') }
+    $archive = Find-MorrowindArchive $Data $Config
+    $scratch = Join-Path $Stage 'Moons'
+    [IO.Directory]::CreateDirectory($scratch) | Out-Null
+    $extractor = Join-Path $Engine 'bsatool.exe'
+    foreach ($name in $missing) {
+        $texture = $maps[$name]
+        & $extractor extract $archive "textures/$texture" $scratch | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "Could not extract $texture from $archive" }
+        $map = Join-Path $scratch $name
+        [OpenMWMoonMap]::Write((Join-Path $scratch $texture), $map)
+        [IO.File]::Move($map, (Join-Path $target $name))
+    }
+    Write-Host 'Generated the Masser and Secunda surface maps from your Morrowind data.'
 }
 
 function New-InstallStage {
@@ -270,6 +329,13 @@ try {
     }
     Set-RTXPreviewDefaults (Join-Path $profile 'settings.cfg')
     Set-RTXWeatherDefaults (Join-Path $profile 'rtx.conf')
+    Install-WeatherPresets $profile
+    $nightSky = Join-Path $profile 'rtx-remix\nightsky'
+    if (!(Test-Path -LiteralPath (Join-Path $nightSky 'moon_game0.bin') -PathType Leaf) -or
+        !(Test-Path -LiteralPath (Join-Path $nightSky 'moon_game1.bin') -PathType Leaf)) {
+        if (!$stage) { $stage = New-InstallStage $versions }
+        Install-MoonMaps $profile $data $config (Join-Path $version 'Engine') $stage
+    }
 
     $waterFolder = Join-Path $profile 'rtx-remix\water'
     if ($water -and !(Test-Path -LiteralPath $waterFolder)) {

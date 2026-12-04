@@ -84,8 +84,11 @@ $manifest.remix.source = $remixName
 
 $setup = @{ 'release.json' = $online }
 foreach ($file in 'Install OpenMW RTX.cmd', 'Install-OpenMW-RTX.ps1', 'Start-OpenMW-RTX.ps1', 'Uninstall-OpenMW-RTX.ps1',
-    'OpenMW-RTX-Shortcuts.ps1', 'OpenMW RTX.ico') {
+    'OpenMW-RTX-Shortcuts.ps1', 'OpenMW RTX.ico', 'New-OpenMWMoonMap.cs') {
     $setup[$file] = Join-Path $PSScriptRoot $file
+}
+foreach ($preset in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'weather') -Filter '*.conf' -File)) {
+    $setup["weather/$($preset.Name)"] = $preset.FullName
 }
 $distribution = Split-Path -Parent $PSScriptRoot
 $setup['README.md'] = Join-Path $distribution 'README.md'

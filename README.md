@@ -11,7 +11,7 @@ Use Windows x64 with an RTX-capable NVIDIA GPU and the
 The preview was built from fresh Windows checkouts and tested through a base-game start in Seyda
 Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.5/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.6/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
@@ -27,8 +27,10 @@ The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, a
 Both entry points use that profile, including when you select **Play** from the RTX launcher.
 Updates keep the existing RTX profile and saves. Terrain compositing defaults to on for this
 profile, which blends landscape textures before they are submitted to Remix.
-The standalone profile also fills in the daytime fog settings in `Profile\rtx.conf`, keeping
-values you have already set.
+Setup installs weather profiles in `Profile\rtx-remix\weather` so Remix follows Morrowind's
+weather, including the difference between Clear and Foggy. It generates Masser and Secunda's
+surface maps in `Profile\rtx-remix\nightsky` from your copy of `Morrowind.bsa`. Updates keep
+existing weather settings, preset files, and moon maps.
 
 Add your chosen OpenMW mods with `data=` and `content=` entries in `Profile\openmw.cfg`. Enable
 groundcover plugins with `groundcover=` where the mod's instructions call for it. Vanilla Morrowind
