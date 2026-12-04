@@ -8,7 +8,7 @@
 #               where OpenMW keeps the shininess -- so a DXT1 specular map carries no roughness data for
 #               anyone, this integration included.
 
-$pack = Join-Path $env:USERPROFILE 'Desktop\00 core\Textures'
+$pack = (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) '00 core\Textures')
 
 function Get-Fourcc([string]$Path) {
     try {

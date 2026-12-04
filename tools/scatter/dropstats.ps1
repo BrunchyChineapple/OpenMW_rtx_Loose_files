@@ -6,7 +6,7 @@
 # maximum and how often it is non-zero, not the value in whichever frame happened to be logged.
 
 param(
-    [string]$Log = "$env:USERPROFILE\Documents\My Games\OpenMW\openmw.log"
+    [string]$Log = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\OpenMW\openmw.log')
 )
 
 $patterns = [ordered]@{

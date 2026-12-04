@@ -19,5 +19,5 @@ rem render target. Expected, and only affects this measurement run.
 rem ---------------------------------------------------------------------------
 setlocal
 set "OPENMW_REMIX_WINDOW_SIZE=1920x1080"
-call "%~dp0run.cmd" %*
+call "%~dp0run-legacy.cmd" %*
 endlocal

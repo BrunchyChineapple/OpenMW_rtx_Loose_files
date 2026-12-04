@@ -3,9 +3,9 @@
     customLayerData = {
         string lightspeed_game_name = "RTX Remix (OpenMW)"
         string lightspeed_layer_type = "replacement"
+        string lightspeed_mod_name = "OpenMWRTX"
     }
     subLayers = [
-        @./openmw_perf_overrides.usda@,
         @./openmw_grass.usda@,
         @./mge_scatter_baked.usda@,
         @./morrowind_pack.usda@
@@ -194,6 +194,573 @@ over "RootNode"
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
+
+        over "light_E68E01DA100AE46F"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (16.2834387600998, -17.294476314283372, -4.139586519807551)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (17.010234704959608, 17.707502072073396, -3.262116986367573)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.893111016411183, 17.70750207207149, -3.2621169863713817)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.73680079729543, -17.28578957939439, -3.2621169863757586)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "light_9D9D716D8BC1C72E"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-24.669984568069793, 1.6200374375330284e-12, -4.569607868349635)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (24.64032290882335, 4.519051799434237e-12, -4.569607868355433)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.1285980764364183, 24.993694200498936, -4.5696078683637325)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.12859807643894783, -24.69810351215503, -4.5696078683687915)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "light_88B90A390802D4D7"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (18.136755665928092, 17.207790033819236, -4.959114206268225)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 800
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.03134759892771, 17.207790033819236, -4.959114206270726)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.565815271605658, -17.884426917343816, -4.625581990809451)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (16.889490753729888, -17.884426917343262, -4.625581990813885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "light_3FA96E51C57CB67A"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.926127471723504, -16.076295019862222, -4.097078323527626)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (18.223093054810832, -16.428426268150382, -4.097078323531264)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (17.88695341136254, 16.56857051582986, -4.953719273988213)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 600
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-18.529737850702915, 16.568570515830586, -4.953719273991112)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "light_FC12C574F3C9BC54"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (17.726805927072633, 17.255610494615553, -6.041853694433826)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.71099711973693, 17.255610494615553, -6.041853694432177)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.998939663890837, -16.561380918679163, -6.041853694427459)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (18.12230098613523, -16.561380918679163, -4.328562512465055)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "light_F5BBD88F8C87DC3A"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.99999999999997, -18, -5.000000000000227)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (17, -18, -5.0000000000001705)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (16.999999999999943, 16.999999999999773, -6.000000000000057)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-18.000000000000057, 16.99999999999966, -6)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "light_399AC9CEEDDFBFF4"
+        {
+            float inputs:intensity = 0
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-17.999999999999858, 17.000000000001137, -4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (18.000000000000142, 17.000000000001364, -4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (18.000000000000142, -16.999999999998636, -4)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-3.4965036, -3.4965036, -3.4965036), (3.4965036, 3.4965036, 3.4965036)]
+                color3f inputs:color = (1, 0.5294118, 0.32941177)
+                float inputs:intensity = 450
+                float inputs:radius = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-18.490669944454424, -16.999999999998636, -4.729238507206787)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
     }
 
     over "Looks"
@@ -299,7 +866,7 @@ over "RootNode"
                 custom int inputs:sprite_sheet_cols = 12
                 custom int inputs:sprite_sheet_fps = 20
                 custom int inputs:sprite_sheet_rows = 10
-                custom color3f inputs:transmittance_color = (0.23, 0.42, 0.34)
+                custom color3f inputs:transmittance_color = (0.25813568, 0.57142854, 0.4395158)
                 custom bool inputs:use_diffuse_layer = 1
             }
         }
@@ -2824,6 +3391,584 @@ over "RootNode"
                 custom float inputs:reflection_roughness_constant = 1
             }
         }
+
+        over "mat_276DB918DF0AE553" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/Glass_objects/window/276DB918DF0AE553_diffuse.a.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/Glass_objects/window/276DB918DF0AE553_normal_OTH_Normal.n.rtex.dds@
+                custom float inputs:thin_wall_thickness = 1.5
+                custom bool inputs:thin_walled = 1
+                custom asset inputs:transmittance_texture = @./assets/Glass_objects/window/276DB918DF0AE553_diffuse.a.rtex.dds@
+                custom bool inputs:use_diffuse_layer = 1
+            }
+        }
+
+        over "mat_D9A7503D269720EB" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                custom float inputs:ior_constant = 1.5
+                asset inputs:normalmap_texture = @./EManMorrowind_RTX/01_materials/03_water/textures/CommonWaterNormalsFlipbook.dds@
+                custom int inputs:sprite_sheet_cols = 12
+                custom int inputs:sprite_sheet_fps = 20
+                custom int inputs:sprite_sheet_rows = 10
+                custom color3f inputs:transmittance_color = (0.104291804, 0.60764694, 0.6138996)
+                custom bool inputs:use_diffuse_layer = 1
+            }
+        }
+
+        over "mat_3E45D45B487617CB"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/Van_water_fx/3E45D45B487617CB_diffuse.a.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/Van_water_fx/3E45D45B487617CB_normal_OTH_Normal.n.rtex.dds@
+            }
+        }
+
+        over "mat_2BDEBCC2D7117192"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_53760DCB1784E39A"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_BCA12CB5038258E6"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 0.95
+            }
+        }
+
+        over "mat_959F397F677294E2"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/Textures/PainterConnector_Ingested/959F397F677294E2_albedo.a.rtex.dds@
+                asset inputs:height_texture = @./assets/ingested/Textures/PainterConnector_Ingested/959F397F677294E2_height.h.rtex.dds@
+                asset inputs:metallic_texture = @./assets/ingested/Textures/PainterConnector_Ingested/959F397F677294E2_metallic.m.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/ingested/Textures/PainterConnector_Ingested/959F397F677294E2_normal.n.rtex.dds@
+                asset inputs:reflectionroughness_texture = @./assets/ingested/Textures/PainterConnector_Ingested/959F397F677294E2_roughness.r.rtex.dds@
+            }
+        }
+
+        over "mat_48D3CAC5F2552935"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/Textures/PainterConnector_Ingested/48D3CAC5F2552935_albedo.a.rtex.dds@
+                asset inputs:height_texture = @./assets/ingested/Textures/PainterConnector_Ingested/48D3CAC5F2552935_height.h.rtex.dds@
+                asset inputs:metallic_texture = @./assets/ingested/Textures/PainterConnector_Ingested/48D3CAC5F2552935_metallic.m.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/ingested/Textures/PainterConnector_Ingested/48D3CAC5F2552935_normal.n.rtex.dds@
+                asset inputs:reflectionroughness_texture = @./assets/ingested/Textures/PainterConnector_Ingested/48D3CAC5F2552935_roughness.r.rtex.dds@
+            }
+        }
+
+        over "mat_C69BD48A00643105"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/Textures/PainterConnector_Ingested/C69BD48A00643105_albedo.a.rtex.dds@
+                custom asset inputs:height_texture = @./assets/ingested/Textures/PainterConnector_Ingested/C69BD48A00643105_height.h.rtex.dds@
+                asset inputs:metallic_texture = @./assets/ingested/Textures/PainterConnector_Ingested/C69BD48A00643105_metallic.m.rtex.dds@
+                custom asset inputs:normalmap_texture = @./assets/ingested/Textures/PainterConnector_Ingested/C69BD48A00643105_normal.n.rtex.dds@
+                custom asset inputs:reflectionroughness_texture = @./assets/ingested/Textures/PainterConnector_Ingested/C69BD48A00643105_roughness.r.rtex.dds@
+            }
+        }
+
+        over "mat_66DB2D1C6C1F1472"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/Textures/PainterConnector_Ingested/66DB2D1C6C1F1472_albedo.a.rtex.dds@
+                custom asset inputs:height_texture = @./assets/ingested/Textures/PainterConnector_Ingested/66DB2D1C6C1F1472_height.h.rtex.dds@
+                asset inputs:metallic_texture = @./assets/ingested/Textures/PainterConnector_Ingested/66DB2D1C6C1F1472_metallic.m.rtex.dds@
+                custom asset inputs:normalmap_texture = @./assets/ingested/Textures/PainterConnector_Ingested/66DB2D1C6C1F1472_normal.n.rtex.dds@
+                custom asset inputs:reflectionroughness_texture = @./assets/ingested/Textures/PainterConnector_Ingested/66DB2D1C6C1F1472_roughness.r.rtex.dds@
+            }
+        }
+
+        over "mat_32609DE64D6E158E"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_5D55149D17303213"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_B1185687A398C6E7"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_ACD78127CA751393"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_C762A99F7B51C596"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_2A05BC339578C1D0"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/2A05BC339578C1D0_albedo.a.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/ingested/2A05BC339578C1D0_normal_OTH_Normal.n.rtex.dds@
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_AAFE709C2725569D"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_2A0ABFF69434EFC4"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_E5E3C95B09B008CC"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_CB151E09030B1E5C" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/CB151E09030B1E5C_diffuse.a.rtex.dds@
+                custom color3f inputs:emissive_color_constant = (0.100000024, 0.90617764, 1)
+                custom uniform float inputs:emissive_intensity = 0.2
+                asset inputs:emissive_mask_texture = @./assets/ingested/CB151E09030B1E5C_diffuse.a.rtex.dds@
+                custom bool inputs:enable_emission = 1
+                asset inputs:normalmap_texture = @./assets/ingested/CB151E09030B1E5C_normal_OTH_Normal.n.rtex.dds@
+                custom float inputs:thin_wall_thickness = 1.1
+                custom bool inputs:thin_walled = 1
+                custom bool inputs:use_diffuse_layer = 1
+            }
+        }
+
+        over "mat_7C70384AEB8588D9"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_15B298746F89D306"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_9C1475FCFF44CEC1"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_4E2FFDDDCB065F0E" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/ingested/4E2FFDDDCB065F0E_albedo.a.rtex.dds@
+                custom color3f inputs:emissive_color_constant = (0.100000024, 0.76023173, 1)
+                custom uniform float inputs:emissive_intensity = 0.2
+                asset inputs:emissive_mask_texture = @./assets/ingested/4E2FFDDDCB065F0E_albedo.a.rtex.dds@
+                custom uniform bool inputs:enable_emission = 1
+                asset inputs:normalmap_texture = @./assets/ingested/4E2FFDDDCB065F0E_normal_OTH_Normal.n.rtex.dds@
+                custom bool inputs:thin_walled = 1
+            }
+        }
+
+        over "mat_1AE8D53802CDF2F2"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_9F421C5102E30522"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_28B77E48FBCFA405"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/vfx/28B77E48FBCFA405_diffuse.a.rtex.dds@
+                custom uniform float inputs:emissive_intensity = 0.25
+                asset inputs:emissive_mask_texture = @./assets/vfx/28B77E48FBCFA405_diffuse.a.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/vfx/28B77E48FBCFA405_normal_OTH_Normal.n.rtex.dds@
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_37DA770FC7F1E971"
+        {
+            over "Shader"
+            {
+                custom uniform float inputs:emissive_intensity = 0.1
+            }
+        }
+
+        over "mat_8C42B946384E0776"
+        {
+            over "Shader"
+            {
+                uniform color3f inputs:diffuse_color_constant = (0.10118258, 0.87722594, 0.850259)
+                custom uniform color3f inputs:emissive_color_constant = (0.015777826, 0.9429988, 1)
+                custom uniform float inputs:emissive_intensity = 2
+            }
+        }
+
+        over "mat_1562358961223FE6" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/vfx/1562358961223FE6_diffuse.a.rtex.dds@
+                custom uniform float inputs:emissive_intensity = 0.2
+                asset inputs:emissive_mask_texture = @./assets/vfx/1562358961223FE6_diffuse.a.rtex.dds@
+                custom uniform bool inputs:enable_emission = 1
+                asset inputs:normalmap_texture = @./assets/vfx/1562358961223FE6_normal_OTH_Normal.n.rtex.dds@
+                uniform float inputs:reflection_roughness_constant = 1
+                custom float inputs:thin_wall_thickness = 0.9
+                custom bool inputs:thin_walled = 1
+                custom bool inputs:use_diffuse_layer = 1
+            }
+        }
+
+        over "mat_988E45E4E62AF8E9" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/vfx/988E45E4E62AF8E9_diffuse.a.rtex.dds@
+                custom uniform float inputs:emissive_intensity = 0.1
+                asset inputs:emissive_mask_texture = @./assets/vfx/988E45E4E62AF8E9_diffuse.a.rtex.dds@
+                custom uniform bool inputs:enable_emission = 1
+                asset inputs:normalmap_texture = @./assets/vfx/988E45E4E62AF8E9_normal_OTH_Normal.n.rtex.dds@
+                custom float inputs:thin_wall_thickness = 0.9
+                custom bool inputs:thin_walled = 1
+                custom bool inputs:use_diffuse_layer = 1
+            }
+        }
+
+        over "mat_0B5ED60CC502F3E7"
+        {
+            over "Shader"
+            {
+                custom float inputs:displace_out = 0
+            }
+        }
+
+        over "mat_0C85C77F7191D857"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_EDE6356E81EA8DE3"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_50C940E47D1EE659"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_B68EA29FC210AB85"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_BEFC4B3CB9014C17"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_241A4893BB917B23"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_B0FBC3B18D9D2A8C"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_5D79C1A3883DFC60"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_E3F75FADC1E20FAA"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_0D34EAFBB7ABEFA4"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_3C9D02E7B53CDCE3"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_48A4437EB40B2389"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_E998C65FDACECF84"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_D265150904D8CA21"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_4BD73E06E4F04A57"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_17123CDD4DE5C83C"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_22CC1F4B01E7677A"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_15AEF9BE646C3622"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_451F80E98EFEEFD4"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_7E9BDB60563D875C"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_1173E22BC2339AF0"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_21CC18128DE651E3"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_1230E44B60452D07"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_DCEFA41891FCDB29"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_0BA5812EAB509D24"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_51925710A5FFA047"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
+
+        over "mat_5F7771EF6048E9C7"
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/van_floor/5F7771EF6048E9C7_diffuse.a.rtex.dds@
+                asset inputs:normalmap_texture = @./assets/van_floor/5F7771EF6048E9C7_normal_OTH_Normal.n.rtex.dds@
+                asset inputs:reflectionroughness_texture = @./assets/van_floor/5F7771EF6048E9C7_roughness.r.rtex.dds@
+            }
+        }
+
+        over "mat_D73D3C224DACEC48" (
+            references = @./materials/AperturePBR_Translucent.usda@</Looks/mat_AperturePBR_Translucent>
+        )
+        {
+            over "Shader"
+            {
+                asset inputs:diffuse_texture = @./assets/Van_Misc/D73D3C224DACEC48_diffuse.a.rtex.dds@
+                custom float inputs:emissive_intensity = 2
+                asset inputs:emissive_mask_texture = @./assets/Van_Misc/emissive_D72596FB2AABDA50.e.rtex.dds@
+                custom bool inputs:enable_emission = 1
+                asset inputs:normalmap_texture = @./assets/Van_Misc/D73D3C224DACEC48_normal_OTH_Normal.n.rtex.dds@
+                custom float inputs:thin_wall_thickness = 2
+                custom bool inputs:thin_walled = 1
+                custom color3f inputs:transmittance_color = (0.571722, 0.25879163, 0.95752895)
+                custom asset inputs:transmittance_texture = @./assets/Van_Misc/D73D3C224DACEC48_diffuse.a.rtex.dds@
+                custom bool inputs:use_diffuse_layer = 0
+            }
+        }
+
+        over "mat_2FE1CF5A050A34E7"
+        {
+            over "Shader"
+            {
+                uniform float inputs:reflection_roughness_constant = 1
+            }
+        }
     }
 
     over "meshes"
@@ -2841,6 +3986,23 @@ over "RootNode"
                 float3 xformOp:scale = (0.85095245, 0.85095245, 0.85095245)
                 double3 xformOp:translate = (1.62612248450428, 0.006476163555619975, -3.60268005972652)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    over "World"
+                    {
+                        over "Looks"
+                        {
+                            over "M_mw_prop_flame_candle"
+                            {
+                                over "Shader"
+                                {
+                                    asset inputs:emissive_mask_texture = None
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -2955,6 +4117,262 @@ over "RootNode"
             over "mesh"
             {
                 custom uniform bool remix_category:hidden = 1
+            }
+        }
+
+        over "mesh_1A11341870B18716"
+        {
+            over "ref_a0dafe2305b045028d5363de51370ac8"
+            {
+                over "XForms"
+                {
+                    over "World"
+                    {
+                        over "deadtree1"
+                        {
+                            over "LOD0"
+                            {
+                                over "LOD0"
+                                {
+                                    float3 xformOp:rotateXYZ = (0, -70.306335, 0)
+                                    float3 xformOp:scale = (0.9, 0.9, 0.9)
+                                    double3 xformOp:translate = (-1.5252449893342828, -0.34550009481061394, 0.10816496158961542)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "mesh_E7F6C7517D96770A"
+        {
+            over "ref_a66b945caf2a4a1eaa91715c46a3517e"
+            {
+                over "XForms"
+                {
+                    over "World"
+                    {
+                        over "double"
+                        {
+                            over "LOD0"
+                            {
+                                over "LOD0"
+                                {
+                                    float3 xformOp:rotateXYZ = (2.842171e-14, -115.752815, 0)
+                                    float3 xformOp:scale = (0.6, 0.6, 0.6)
+                                    double3 xformOp:translate = (-2.7284841053187847e-12, -0.14942766662861828, 2.8421709430404007e-12)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "mesh_E102CCB459218CF9" (
+            references = None
+        )
+        {
+            def Xform "ref_8aaf22a4d0534f9dad3f57700ab2c3f1" (
+                prepend references = @./EManMorrowind_RTX/assets/models/seyda/bread/bread.usd@
+            )
+            {
+                custom bool IsRemixRef = 1
+                float3 xformOp:rotateXYZ = (90, 0, 0)
+                float3 xformOp:scale = (0.0034581092, 0.0034581092, 0.0034581092)
+                double3 xformOp:translate = (0.09182766207511052, -0.28474869431600064, -3.5200433986173283)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "mesh_7BB894D9B5A03975" (
+            references = None
+        )
+        {
+            def Xform "ref_6a5806b8df1f4e14b908771e86b339a8" (
+                prepend references = @./assets/ingested/MWPelaTree.usd@
+            )
+            {
+                custom bool IsRemixRef = 1
+                float3 xformOp:rotateXYZ = (90, 0, 0)
+                float3 xformOp:scale = (0.5427828, 0.5427828, 0.5427828)
+                double3 xformOp:translate = (31.247300550541226, -60.50477244696434, -362.1833208264927)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    over "World"
+                    {
+                        over "Looks"
+                        {
+                            over "Bark_Mat"
+                            {
+                                over "Shader"
+                                {
+                                    custom float inputs:reflection_roughness_constant = 1
+                                }
+                            }
+
+                            over "MWPelaTree_Opaque_Mat"
+                            {
+                                over "Shader"
+                                {
+                                    custom float inputs:reflection_roughness_constant = 1
+                                }
+                            }
+
+                            over "MWPelaTree_TwoSided_Mat"
+                            {
+                                over "Shader"
+                                {
+                                    custom float inputs:reflection_roughness_constant = 1
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "mesh_55EFC29458CBC906" (
+            references = None
+        )
+        {
+            def Xform "ref_eaf0a941250348c0bef07e3fceca44b4" (
+                prepend references = @./assets/ingested/MWPelaTree.usd@
+            )
+            {
+                custom bool IsRemixRef = 1
+                float3 xformOp:rotateXYZ = (90, 0, 0)
+                float3 xformOp:scale = (0.43183976, 0.43183976, 0.43183976)
+                double3 xformOp:translate = (65.78282470382408, -64.11926605913004, -275.84310234208994)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    over "World"
+                    {
+                        over "Looks"
+                        {
+                            over "Bark_Mat"
+                            {
+                                over "Shader"
+                                {
+                                    custom float inputs:reflection_roughness_constant = 1
+                                }
+                            }
+
+                            over "MWPelaTree_Opaque_Mat"
+                            {
+                                over "Shader"
+                                {
+                                    custom float inputs:reflection_roughness_constant = 1
+                                }
+                            }
+
+                            over "MWPelaTree_TwoSided_Mat"
+                            {
+                                over "Shader"
+                                {
+                                    custom float inputs:reflection_roughness_constant = 1
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "mesh_1A47A820CDB6C929" (
+            references = None
+        )
+        {
+            def Xform "ref_851881cebc8d4a9a90d66a05c78cb22a" (
+                prepend references = @./assets/ingested/MWPelaTreehero.usd@
+            )
+            {
+                custom bool IsRemixRef = 1
+                float3 xformOp:rotateXYZ = (90, 0, 0)
+                float3 xformOp:scale = (0.92942053, 0.92942053, 0.92942053)
+                double3 xformOp:translate = (144.60831329793797, 14.883346182414165, -542.6756616750314)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+        }
+
+        over "mesh_F0DAC975E37B7FA3"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:decal_Static = 0
+            }
+        }
+
+        over "mesh_5C2D75C347A68E45"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_A72DD408EC1A79AE"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_145141ABA5714909"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_A1BB5A404EEFE443"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_CF2E4DB3950C61FD"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_833820B68A3F8EC3"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:beam = 0
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_1FFDCB970EFAB388"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:particle = 0
+            }
+        }
+
+        over "mesh_D6554D888412767E"
+        {
+            over "mesh"
+            {
+                custom uniform bool remix_category:decal_Static = 0
+                custom uniform bool remix_category:particle = 0
             }
         }
     }

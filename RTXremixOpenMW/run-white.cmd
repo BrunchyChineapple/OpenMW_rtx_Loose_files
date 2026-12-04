@@ -13,4 +13,4 @@ REM Then open the inventory or journal and compare our white against the white i
 REM interface. MyGUI draws at POST_RENDER 5 and this composite at POST_RENDER 1, so the UI is painted
 REM by the ordinary raster path into the same framebuffer, in the same frame, through the same present.
 REM That makes it a control with no capture tool in the way.
-call "%~dp0run.cmd" white
+call "%~dp0run-legacy.cmd" white

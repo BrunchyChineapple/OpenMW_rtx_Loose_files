@@ -40,6 +40,20 @@ CATTAILS = [
 CYPRESS = "/RootNode/meshes/mesh_C4C05D2CF01AB815/BaldCypress_0"
 CYPRESS_CHILDREN = ["Clovers", "BarkMossHair"]
 
+# Mesh replacements that swap a vanilla mesh for a ~1.9 M triangle Tripo-generated cattail.
+#
+# Found on 2026-08-14 in the runtime's loaded-asset report, all five declared in morrowind_pack.usda. None
+# appeared among the top eight primitive-ID contributors in a measured Seyda Neen / Pelagiad exterior, and at
+# 1.9 M triangles a single instance would have ranked sixth -- so they are loaded and not drawn there, about
+# 9.6 M triangles of memory for nothing.
+MESH_REPLACEMENTS = [
+    "/RootNode/meshes/mesh_F83F6B315785EA88",
+    "/RootNode/meshes/mesh_20AB7D8EB7867CC0",
+    "/RootNode/meshes/mesh_9F4725A097996455",
+    "/RootNode/meshes/mesh_593E68001A24B202",
+    "/RootNode/meshes/mesh_702E9CAE52A7F8F0",
+]
+
 LAYER = """#usda 1.0
 (
     customLayerData = {{
@@ -77,7 +91,10 @@ over "RootNode"
             {{
 {cypress}            }}
         }}
-    }}
+
+        # Tripo cattail mesh replacements: {replacementTris} triangles across {replacementCount} assets, none
+        # of them placed in the measured exteriors. Declining the replacement draws the vanilla mesh instead.
+{replacements}    }}
 }}
 """
 
@@ -87,6 +104,24 @@ CATTAIL_BLOCK = """            # {tris} triangles, {meshes} meshes
             )
             {{
             }}
+"""
+
+# Mesh replacements, deactivated whole so the original Morrowind mesh is drawn instead.
+#
+# Distinct from the painted-scatter cattails above, which was the confusion that cost time on 2026-08-14. The
+# scatter groups sit under RootNode/ScatterBrush and are already deactivated; these five sit under
+# RootNode/meshes keyed by the ORIGINAL mesh hash they replace, are declared in morrowind_pack.usda, and were
+# still live. Both use the same Tripo-generated cattail asset, so the runtime's loaded-asset report showed
+# ~1.9 M triangles apiece and it read as the scatter overrides having failed. They had not.
+#
+# Deactivating the mesh_ prim declines the replacement, so the surface falls back to the vanilla reed --
+# hundreds of triangles instead of nearly two million.
+MESH_REPLACEMENT_BLOCK = """        # {tris} triangles, {meshes} meshes -- falls back to the original mesh
+        over "{name}" (
+            active = false
+        )
+        {{
+        }}
 """
 
 CYPRESS_BLOCK = """                # {tris} triangles
@@ -121,6 +156,21 @@ def main():
         print("could not open the mod stage")
         return 1
 
+    # Measure with this script's own layer muted.
+    #
+    # Otherwise the tool is not idempotent: once its output is sublayered, everything it deactivated measures
+    # zero triangles, and a re-run would write "0 triangles" into the layer as though the entry removed
+    # nothing -- destroying the figures that justify each one. Muting restores the pre-override composition, so
+    # every number is what the geometry actually costs.
+    #
+    # Matched by identifier suffix rather than by constructing a path, because the identifier is whatever USD
+    # resolved during composition and need not match a path built here.
+    for layer in stage.GetUsedLayers():
+        if Path(layer.identifier).name == LAYER_NAME:
+            stage.MuteLayer(layer.identifier)
+            print(f"measuring with {LAYER_NAME} muted, so figures are pre-override\n")
+            break
+
     print(f"{'target':56} {'triangles':>11} {'meshes':>7}")
     print("-" * 78)
 
@@ -149,13 +199,30 @@ def main():
         print(f"{('BaldCypress_0/' + child):56} {tris:11,} {meshes:7d}")
         cypressBlocks.append(CYPRESS_BLOCK.format(name=child, tris=f"{tris:,}"))
 
+    replacementBlocks = []
+    replacementTotal = 0
+    for path in MESH_REPLACEMENTS:
+        prim = stage.GetPrimAtPath(path)
+        if not prim:
+            print(f"{path:56} PRIM ABSENT -- refusing to author a no-op")
+            return 1
+        tris, meshes = measure(prim)
+        replacementTotal += tris
+        total += tris
+        print(f"{prim.GetName()[:56]:56} {tris:11,} {meshes:7d}")
+        replacementBlocks.append(MESH_REPLACEMENT_BLOCK.format(
+            name=prim.GetName(), tris=f"{tris:,}", meshes=meshes))
+
     print("-" * 78)
     print(f"{'total removed':56} {total:11,}")
 
     body = LAYER.format(stamp=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
                         cattails="".join(cattailBlocks),
                         cypress="".join(cypressBlocks),
-                        cypressTris=f"{cypressTotal:,}")
+                        cypressTris=f"{cypressTotal:,}",
+                        replacements="".join(replacementBlocks),
+                        replacementTris=f"{replacementTotal:,}",
+                        replacementCount=len(replacementBlocks))
 
     out = PROJECT / LAYER_NAME
     if not args.apply:

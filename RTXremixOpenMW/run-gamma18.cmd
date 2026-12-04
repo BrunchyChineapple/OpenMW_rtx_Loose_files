@@ -6,4 +6,4 @@ REM need, and it came out too bright. If a value nearer 1.8 or 1.6 is what actua
 REM whatever is dimming the frame is probably not a transfer function at all, which points the hunt
 REM somewhere quite different.
 set "OPENMW_REMIX_GAMMA=1.5"
-call "%~dp0run.cmd" %*
+call "%~dp0run-legacy.cmd" %*

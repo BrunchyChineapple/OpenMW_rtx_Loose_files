@@ -8,7 +8,7 @@
 # size too, because nothing in the path recompresses it. A pack of large uncompressed normal maps is
 # therefore the most expensive possible way to ship the same detail.
 
-$pack = Join-Path $env:USERPROFILE 'Desktop\00 core\Textures'
+$pack = (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) '00 core\Textures')
 
 function Get-DdsInfo([string]$Path) {
     $fs = [System.IO.File]::OpenRead($Path)

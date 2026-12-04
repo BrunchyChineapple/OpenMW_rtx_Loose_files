@@ -6,4 +6,4 @@ REM almost unchanged, because both the linear and the sRGB curve put 1.0 at 1.0.
 REM diverge most -- linear 0.5 shown as if it were sRGB reads as roughly 0.21.
 REM
 REM Load a save; the composite does not run at the main menu.
-call "%~dp0run.cmd" grey
+call "%~dp0run-legacy.cmd" grey

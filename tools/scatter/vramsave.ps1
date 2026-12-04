@@ -10,7 +10,7 @@
 # usual 1.333x, which is wrong for small or non-square textures.
 
 param(
-    [string]$Log = "$env:USERPROFILE\Documents\My Games\OpenMW\openmw.log"
+    [string]$Log = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\OpenMW\openmw.log')
 )
 
 # Bytes per 4x4 block for block formats; bytes per texel for uncompressed. Names match

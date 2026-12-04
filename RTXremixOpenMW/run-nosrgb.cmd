@@ -11,4 +11,4 @@ REM real fault is ever found and the compensation needs to come back out.
 REM
 REM Takes arguments, so run-nosrgb.cmd wedge works.
 set "OPENMW_REMIX_GAMMA=1"
-call "%~dp0run.cmd" %*
+call "%~dp0run-legacy.cmd" %*

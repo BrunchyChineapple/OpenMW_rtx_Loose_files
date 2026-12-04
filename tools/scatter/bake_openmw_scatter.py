@@ -65,9 +65,12 @@ runtime never has to draw part of one.
 Usage:
     python bake_openmw_scatter.py [--source <scatter.usda>] [--dest <mod dir>]
                                   [--toolkit-assets NAME[,NAME...]]
+                                  [--exclude-assets NAME[,NAME...]]
 
 `--toolkit-assets` limits the toolkit layer to named asset groups, for checking that HdRemix draws
 Xform clumps at a clean path before committing all 20k to it. The runtime layer is always complete.
+`--exclude-assets` drops assets from both layers and defaults to EXCLUDED_ASSETS, which is how assets
+struck from the mod for cost stay struck across a re-bake.
 Defaults read NVdemo and write OpenMWRTX. NVdemo is opened read-only and never written: it is
 MGE-XE's live mod through a symlink, and the toolkit authors into it.
 """
@@ -96,6 +99,11 @@ SCATTER_ROOT = "/RootNode/ScatterBrush"
 RUNTIME_SCOPE = SCATTER_ROOT + "/MgeBaked"
 TOOLKIT_SCOPE = SCATTER_ROOT + "/MgeToolkitView"
 
+# Assets struck from the mod for cost, excluded here as well because this layer is generated: deleting the
+# prims from mge_scatter_baked.usda alone would last exactly until the next bake. cattail_plant_3d_model is
+# 1,914,749 triangles for a reed, and the source is MGE-XE's live mod, which we do not edit.
+EXCLUDED_ASSETS = ("cattail_plant_3d_model",)
+
 _ANCHOR_RE = re.compile(r"/RootNode/meshes/mesh_([0-9A-Fa-f]{16})/")
 
 
@@ -103,7 +111,12 @@ def _cell_of(pos: Gf.Vec3d) -> tuple[int, int]:
     return (int(pos[0] // CELL_SIZE), int(pos[1] // CELL_SIZE))
 
 
-def collect(source: str):
+def _asset_label(asset: str, asset_prim: str) -> str:
+    """The bare asset name the --*-assets filters and EXCLUDED_ASSETS match against."""
+    return os.path.splitext(os.path.basename((asset or asset_prim).replace("\\", "/")))[0]
+
+
+def collect(source: str, excluded: frozenset[str] = frozenset()):
     """Read every brush clump out of the mesh-anchored source.
 
     Returns OrderedDict keyed (anchor_hash, cell, asset, prim_path) -> list of (worldPos, orient, scale).
@@ -120,6 +133,7 @@ def collect(source: str):
 
     groups: "OrderedDict[tuple, list]" = OrderedDict()
     skipped_no_anchor = 0
+    skipped_excluded = 0
 
     for prim in stage.Traverse(Usd.PrimAllPrimsPredicate):
         world_pos = prim.GetCustomData().get("scatterWorldPos")
@@ -145,6 +159,12 @@ def collect(source: str):
                 asset = items[0].assetPath or ""
                 asset_prim = items[0].primPath.pathString if items[0].primPath else ""
 
+        # Excluded here rather than in the writers so the read count, both layers and verify() all agree on
+        # one number. A filtered writer would report a loss that is really the filter working.
+        if _asset_label(asset, asset_prim) in excluded:
+            skipped_excluded += 1
+            continue
+
         orient_attr = prim.GetAttribute("xformOp:orient")
         scale_attr = prim.GetAttribute("xformOp:scale")
         orient = orient_attr.Get() if orient_attr else None
@@ -158,7 +178,7 @@ def collect(source: str):
         key = (anchor_match.group(1).upper(), _cell_of(pos), asset, asset_prim)
         groups.setdefault(key, []).append((pos, orient, scale))
 
-    return groups, skipped_no_anchor
+    return groups, skipped_no_anchor, skipped_excluded
 
 
 def _cell_token(value: int) -> str:
@@ -227,8 +247,7 @@ def write_runtime(dest: str, groups, only_assets: set | None = None) -> tuple[in
     with Sdf.ChangeBlock():
         _scaffold(layer, RUNTIME_SCOPE)
         for (anchor, cell, asset, asset_prim), clumps in groups.items():
-            label = os.path.splitext(os.path.basename((asset or asset_prim).replace("\\", "/")))[0]
-            if only_assets is not None and label not in only_assets:
+            if only_assets is not None and _asset_label(asset, asset_prim) not in only_assets:
                 continue
             written += 1
             name = _group_name(asset, asset_prim, anchor, cell, used)
@@ -309,8 +328,7 @@ def write_toolkit(dest: str, groups, only_assets: set | None) -> tuple[int, int]
     with Sdf.ChangeBlock():
         _scaffold(layer, TOOLKIT_SCOPE)
         for (anchor, cell, asset, asset_prim), clumps in groups.items():
-            label = os.path.splitext(os.path.basename((asset or asset_prim).replace("\\", "/")))[0]
-            if only_assets is not None and label not in only_assets:
+            if only_assets is not None and _asset_label(asset, asset_prim) not in only_assets:
                 continue
 
             name = _group_name(asset, asset_prim, anchor, cell, used)
@@ -426,6 +444,12 @@ def main() -> int:
         help="comma-separated asset names to include in the runtime layer (default: all). Use to bring "
              "placement up on one cheap asset -- the full set pulls in ~37M triangles of photogrammetry.",
     )
+    ap.add_argument(
+        "--exclude-assets",
+        default=",".join(EXCLUDED_ASSETS),
+        help="comma-separated asset names to leave out of both layers (default: %(default)s). "
+             "Pass an empty string to bake everything the source contains.",
+    )
     args = ap.parse_args()
 
     only = None
@@ -434,9 +458,12 @@ def main() -> int:
     only_runtime = None
     if args.runtime_assets:
         only_runtime = {s.strip() for s in args.runtime_assets.split(",") if s.strip()}
+    excluded = frozenset(s.strip() for s in args.exclude_assets.split(",") if s.strip())
 
     print("source: %s (read-only)" % args.source)
-    groups, skipped = collect(args.source)
+    if excluded:
+        print("excluding: %s" % ", ".join(sorted(excluded)))
+    groups, skipped, excluded_count = collect(args.source, excluded)
     total = sum(len(v) for v in groups.values())
     anchors = {k[0] for k in groups}
     cells = {k[1] for k in groups}
@@ -444,6 +471,8 @@ def main() -> int:
         "read %d clumps in %d groups across %d anchor meshes and %d cells"
         % (total, len(groups), len(anchors), len(cells))
     )
+    if excluded_count:
+        print("  left out %d clumps of excluded assets" % excluded_count)
     if skipped:
         print("  WARNING: %d clumps had no recoverable anchor and were left out" % skipped)
 

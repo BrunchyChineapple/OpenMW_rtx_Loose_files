@@ -27,5 +27,5 @@ REM 0x502 was a startup race and not the ordering fault it looked like. But succ
 REM zero-copy handshake for the first time, and it hangs: the GL wait is accepted and then never satisfied,
 REM which stalls the pipeline and takes the process down with it. Turning this back on reproduces that hang.
 set "OPENMW_REMIX_SYNC_RETRY=0"
-call "%~dp0run.cmd" %*
+call "%~dp0run-legacy.cmd" %*
 endlocal

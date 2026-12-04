@@ -20,5 +20,5 @@ set "OPENMW_REMIX_READBACK=0"
 
 setlocal
 set "OPENMW_BUILD_CONFIG=Release"
-call "%~dp0run.cmd" %*
+call "%~dp0run-legacy.cmd" %*
 endlocal

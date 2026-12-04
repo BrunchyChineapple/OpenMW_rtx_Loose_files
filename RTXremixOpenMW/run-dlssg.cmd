@@ -43,5 +43,5 @@ rem ---------------------------------------------------------------------------
 setlocal
 set "OPENMW_REMIX_WINDOW=1"
 set "OPENMW_REMIX_READBACK=0"
-call "%~dp0run.cmd" %*
+call "%~dp0run-legacy.cmd" %*
 endlocal

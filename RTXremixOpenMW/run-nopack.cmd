@@ -22,4 +22,4 @@ REM It is also the mode a converted pack must bind in -- see
 REM patches\RTXremixOpenMW\HANDOFF-MOD-CONVERSION.md.
 
 set "OPENMW_REMIX_PACK_MATCH=0"
-call "%~dp0run-present.cmd" %*
+call "%~dp0run-present-legacy.cmd" %*

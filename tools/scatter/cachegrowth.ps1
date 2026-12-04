@@ -11,7 +11,7 @@
 # If that production rate exceeds 64 a frame, the surplus can never be retired.
 
 param(
-    [string]$Log = "$env:USERPROFILE\Documents\My Games\OpenMW\openmw.log"
+    [string]$Log = (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'My Games\OpenMW\openmw.log')
 )
 
 $rows = @()

@@ -10,4 +10,4 @@ REM writing linear values where sRGB is expected maps 0.5 to about 0.21, which r
 REM out at the same time.
 REM
 REM Load a save; the composite does not run at the main menu.
-call "%~dp0run.cmd" wedge
+call "%~dp0run-legacy.cmd" wedge

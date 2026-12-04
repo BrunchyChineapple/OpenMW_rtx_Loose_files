@@ -4,8 +4,8 @@
 # put a map into the install with nothing to attach to. And a Seyda Neen texture could still be sitting in
 # the pack, which is the whole thing this was meant to prevent.
 
-$pack = Join-Path $env:USERPROFILE 'Desktop\00 core\Textures'
-$moved = Join-Path $env:USERPROFILE 'Desktop\00 core\_excluded_seyda_neen'
+$pack = (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) '00 core\Textures')
+$moved = (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) '00 core\_excluded_seyda_neen')
 $list = 'c:\rtxgames\Vibe-Reverse-Engineering\patches\RTXremixOpenMW\scatter\seyda_land_textures.txt'
 
 $exclude = @(Get-Content -LiteralPath $list | Where-Object { $_.Trim() -ne '' } | ForEach-Object { $_.Trim().ToLower() })
