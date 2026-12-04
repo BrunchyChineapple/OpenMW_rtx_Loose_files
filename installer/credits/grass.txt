@@ -1,0 +1,8 @@
+OpenMW RTX optional grass add-on
+
+Grass prototypes by E-Man.
+Grass placement layer and mesh-hash manifest from the OpenMW RTX project.
+
+Extract OpenMWGrass into Profile/rtx-remix/mods in your OpenMW RTX installation.
+Enable the groundcover plugins you choose in your RTX profile. The included replacements
+apply to matching mesh hashes. For different meshes, regenerate the layer using the project tools.

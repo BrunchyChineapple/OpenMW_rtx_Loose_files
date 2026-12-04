@@ -44,7 +44,9 @@ PROJECT = Path(r"C:\rtxgames\OpenMWRTX")
 LAYER_NAME = "openmw_grass.usda"
 MANIFEST = Path(__file__).with_name("grasshashes.json")
 
-LOCAL_KIT = PROJECT / "EManMorrowind_RTX"
+LOCAL_KIT = PROJECT / "OpenMWGrass"
+if not LOCAL_KIT.is_dir():
+    LOCAL_KIT = PROJECT / "EManMorrowind_RTX"
 GRASS_REL = "02_meshes/03_vegetation/Grass"
 
 # Measured from the groundcover plugins against LAND heights. See grassground.py.
@@ -369,7 +371,7 @@ def main():
         block = MESH_BLOCK.format(
             model=model, region=region, placements=entry.get("placements", 0), foot=foot, top=top,
             asset=assetName, assetHeight=assetHeight, tris=tris, scale=scale, copies=copies,
-            hash=entry["hash"], path=f"./EManMorrowind_RTX/{rel}",
+            hash=entry["hash"], path=f"./{LOCAL_KIT.name}/{rel}",
             positions=", ".join(positions), orientations=", ".join(orientations),
             scales=", ".join(scales), protoIndices=", ".join("0" for _ in spots))
         body += block

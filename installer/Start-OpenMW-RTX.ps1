@@ -39,9 +39,14 @@ $env:DXVK_USE_RTXIO = 'False'
 $env:DXVK_RTX_CONFIG_FILE = $runtimeConfig
 $env:DXVK_LOG_PATH = Join-Path $profile 'remix-logs'
 $release = Get-Content -LiteralPath (Join-Path $version 'release.json') -Raw | ConvertFrom-Json
-# This engine allocates the 384-byte API buffer that the legacy display hooks fill.
+# These engines allocate the 384-byte API buffer that the legacy display hooks fill.
 $legacyDisplay = @('a61f5979ea54f5a339ae3f4c6e1caad617466e83', '00ecf11e31aa2bb570f0f2185b247a37a80d4561')
-$env:DXVK_REMIX_LEGACY_DISPLAY_API = if ($release.engine.commit -in $legacyDisplay) { '1' } else { $null }
+$useLegacyDisplay = if ($release.engine.PSObject.Properties['legacyDisplayApi']) {
+    $release.engine.legacyDisplayApi -eq $true
+} else {
+    $release.engine.commit -in $legacyDisplay
+}
+$env:DXVK_REMIX_LEGACY_DISPLAY_API = if ($useLegacyDisplay) { '1' } else { $null }
 $start = @{ FilePath = $exe; WorkingDirectory = $profile; Wait = $true; PassThru = $true }
 if ($launchArgs.Count) { $start.ArgumentList = ($launchArgs | ForEach-Object { '"' + $_ + '"' }) -join ' ' }
 $process = Start-Process @start

@@ -10,8 +10,10 @@ Use Windows x64 with an RTX-capable NVIDIA GPU and the
 [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 The preview was built from fresh Windows checkouts and tested through a base-game start in Seyda
 Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
+The current preview was also tested with the Bethesda opening, the Morrowind title video, the
+main menu, the New Game intro, and Remiros’ groundcover near Pelagiad.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.6/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.7/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
@@ -21,16 +23,17 @@ Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix 
    up mods and play. **OpenMW RTX.cmd** in the installation folder starts the game directly.
 
 When running setup from PowerShell, pass `-WithDesktopShortcut` to create the desktop shortcut.
+For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.7/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
 
 The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
 `Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.
 Both entry points use that profile, including when you select **Play** from the RTX launcher.
 Updates keep the existing RTX profile and saves. Terrain compositing defaults to on for this
 profile, which blends landscape textures before they are submitted to Remix.
-Setup installs weather profiles in `Profile\rtx-remix\weather` so Remix follows Morrowind's
-weather, including the difference between Clear and Foggy. It generates Masser and Secunda's
-surface maps in `Profile\rtx-remix\nightsky` from your copy of `Morrowind.bsa`. Updates keep
-existing weather settings, preset files, and moon maps.
+weather, including the difference between Clear and Foggy. The defaults use neutral sunlight,
+a 0.82-degree solar disk, and a finer volumetric fog grid. Setup updates matching presets from the previous
+preview and preserves customized presets. It generates Masser and Secunda's surface maps in
+`Profile\rtx-remix\nightsky` from your copy of `Morrowind.bsa`.
 
 Add your chosen OpenMW mods with `data=` and `content=` entries in `Profile\openmw.cfg`. Enable
 groundcover plugins with `groundcover=` where the mod's instructions call for it. Vanilla Morrowind
@@ -54,8 +57,8 @@ Use the snapshots below for this preview. The commit pins keep the source fixed 
 
 | Component | Branch | Tested source |
 |---|---|---|
-| OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`00ecf11e31aa`](https://github.com/BrunchyChineapple/openmwrtx/tree/00ecf11e31aa2bb570f0f2185b247a37a80d4561) |
-| Remix runtime | [`codex/standalone-grass-2026-12-04`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/standalone-grass-2026-12-04) | [`d62bf5b40be2`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/d62bf5b40be26d859f078dc1f1edc62cdb0eb896) |
+| OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`d51596784370`](https://github.com/BrunchyChineapple/openmwrtx/tree/d515967843703c7d5e904e7b9318fcdefa36a012) |
+| Remix runtime | [`codex/standalone-grass-2026-12-04`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/standalone-grass-2026-12-04) | [`4b121cc7030f`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/4b121cc7030f095ed5067e338019dc18cd7be331) |
 
 Use a fresh directory whose path contains no spaces for the source builds. Install Visual Studio 2022
 with Desktop development with C++, the Windows SDK, Git for Windows, 7-Zip, CMake, Ninja, Meson, and
@@ -69,9 +72,9 @@ Run the following in PowerShell from your new build directory.
 $workspace = (Get-Location).Path
 git clone https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files.git Setup
 git clone --branch codex/standalone-water-2026-12-04 https://github.com/BrunchyChineapple/openmwrtx.git OpenMW
-git -C OpenMW switch --detach 00ecf11e31aa2bb570f0f2185b247a37a80d4561
+git -C OpenMW switch --detach d515967843703c7d5e904e7b9318fcdefa36a012
 git clone --branch codex/standalone-grass-2026-12-04 --recurse-submodules https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW.git Remix
-git -C Remix switch --detach d62bf5b40be26d859f078dc1f1edc62cdb0eb896
+git -C Remix switch --detach 4b121cc7030f095ed5067e338019dc18cd7be331
 git -C Remix submodule update --init --recursive
 
 $env:Path = 'C:\Program Files\7-Zip;C:\Program Files\Git\bin;C:\Program Files (x86)\Microsoft Visual Studio\Installer;' + $env:Path
@@ -101,9 +104,9 @@ For a local test, use the generated `release-offline.json` and a separate instal
 & "$workspace/Setup/installer/New-ReleaseBundle.ps1" `
   -EngineDirectory "$workspace/Engine-stage" -EngineSource "$workspace/OpenMW" `
   -RemixDirectory "$workspace/Remix/_output" -RemixSource "$workspace/Remix" `
-  -EngineCommit 00ecf11e31aa2bb570f0f2185b247a37a80d4561 `
-  -RemixCommit d62bf5b40be26d859f078dc1f1edc62cdb0eb896 `
-  -Tag local-preview -OutputDirectory "$workspace/Release-files"
+  -EngineCommit d515967843703c7d5e904e7b9318fcdefa36a012 `
+  -RemixCommit 4b121cc7030f095ed5067e338019dc18cd7be331 `
+  -LegacyDisplayApi -Tag local-preview -OutputDirectory "$workspace/Release-files"
 & "$workspace/Setup/installer/Install-OpenMW-RTX.ps1" `
   -Morrowind 'C:\Games\Morrowind' -InstallRoot "$workspace/Installed-RTX-Test" `
   -ManifestPath "$workspace/Release-files/release-offline.json"
@@ -144,7 +147,7 @@ Choose **Yes** at the end of setup to install the pack, or add `-WithGrass` when
 `Install-OpenMW-RTX.ps1` from PowerShell. The layer goes in
 `Profile\rtx-remix\mods\OpenMWGrass\mod.usda`. Setup updates the stock pack from earlier previews
 and keeps customized grass layers.
-You can also [download the pack separately](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.3/openmw-rtx-grass-addon.zip)
+You can also [download the pack separately](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.7/openmw-rtx-grass-addon.zip)
 and extract it to `Profile\rtx-remix\mods`. The ZIP contains this project's placement layer and mesh
 hashes, plus E-Man's ten grass prototypes and their dependencies, included with permission.
 

@@ -24,18 +24,20 @@ if (!(Test-Path -LiteralPath $marker -PathType Leaf) -or
 $pack = (Get-Item -LiteralPath $AssetPack).FullName
 if ($pack.Contains('@')) { throw 'The asset pack path must not contain @.' }
 $layer = [IO.File]::ReadAllText((Get-Item -LiteralPath $LayerPath).FullName)
-$prototypes = [regex]::Matches($layer, '@\./EManMorrowind_RTX/([^@\r\n]+)@') |
+$assetReference = '@\./(?:OpenMWGrass|EManMorrowind_RTX)/([^@\r\n]+)@'
+$prototypes = [regex]::Matches($layer, $assetReference) |
     ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
-if (!$prototypes) { throw 'The supplied layer has no EManMorrowind_RTX grass references.' }
+if (!$prototypes) { throw 'The supplied layer has no grass asset references.' }
 foreach ($prototype in $prototypes) {
     if ([IO.Path]::IsPathRooted($prototype) -or $prototype -match '(^|[/\\])\.\.([/\\]|$)' -or
         !(Test-Path -LiteralPath (Join-Path $pack $prototype) -PathType Leaf)) {
-        throw "The EManMorrowind_RTX asset pack is missing an expected prototype at $prototype"
+        throw "The grass asset pack is missing an expected prototype at $prototype"
     }
 }
 $modDir = Join-Path $InstallRoot 'Profile\rtx-remix\mods\OpenMWGrass'
 $target = Join-Path $modDir 'mod.usda'
-$linked = $layer.Replace('@./EManMorrowind_RTX/', ('@' + $pack.Replace('\', '/').TrimEnd('/') + '/'))
+$prefix = '@' + $pack.Replace('\', '/').TrimEnd('/') + '/'
+$linked = [regex]::Replace($layer, $assetReference, { param($match) $prefix + $match.Groups[1].Value + '@' })
 if (Test-Path -LiteralPath $target) {
     if ((Get-Content -LiteralPath $target -Raw) -cne $linked) {
         throw "A different OpenMWGrass layer already exists at $target"

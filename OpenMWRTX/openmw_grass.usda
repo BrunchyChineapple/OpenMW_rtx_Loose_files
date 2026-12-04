@@ -44,7 +44,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -70,7 +70,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -96,7 +96,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryShort.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueDryShort.usd@
                     )
                     {
                     }
@@ -122,7 +122,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueShort.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueShort.usd@
                     )
                     {
                     }
@@ -148,7 +148,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -174,7 +174,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueMedium.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueMedium.usd@
                     )
                     {
                     }
@@ -200,7 +200,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -226,7 +226,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
                     )
                     {
                     }
@@ -252,7 +252,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -278,7 +278,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -304,7 +304,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/GroundCover.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/GroundCover.usd@
                     )
                     {
                     }
@@ -330,7 +330,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -356,7 +356,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
                     )
                     {
                     }
@@ -382,7 +382,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
                     )
                     {
                     }
@@ -408,7 +408,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/GroundCover.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/GroundCover.usd@
                     )
                     {
                     }
@@ -434,7 +434,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -460,7 +460,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
                     )
                     {
                     }
@@ -486,7 +486,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -512,7 +512,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/SeedHeads.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/SeedHeads.usd@
                     )
                     {
                     }
@@ -538,7 +538,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueShort.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueShort.usd@
                     )
                     {
                     }
@@ -564,7 +564,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
                     )
                     {
                     }
@@ -590,7 +590,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
                     )
                     {
                     }
@@ -616,7 +616,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/RedGrassTall.usd@
                     )
                     {
                     }
@@ -642,7 +642,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -668,7 +668,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/NettleTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/NettleTall.usd@
                     )
                     {
                     }
@@ -694,7 +694,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/NettleTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/NettleTall.usd@
                     )
                     {
                     }
@@ -720,7 +720,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -746,7 +746,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueMedium.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueMedium.usd@
                     )
                     {
                     }
@@ -772,7 +772,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/NettleTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/NettleTall.usd@
                     )
                     {
                     }
@@ -798,7 +798,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -824,7 +824,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -850,7 +850,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -876,7 +876,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -902,7 +902,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -928,7 +928,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -954,7 +954,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -980,7 +980,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -1006,7 +1006,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
                     )
                     {
                     }
@@ -1032,7 +1032,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueDryTall.usd@
                     )
                     {
                     }
@@ -1058,7 +1058,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueWithFlowers.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueWithFlowers.usd@
                     )
                     {
                     }
@@ -1084,7 +1084,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -1110,7 +1110,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -1136,7 +1136,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -1162,7 +1162,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -1188,7 +1188,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }
@@ -1214,7 +1214,7 @@ over "RootNode"
                 {
                     def Xform "proto_0" (
                         kind = "component"
-                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/FescueTall.usd@
+                        prepend references = @./OpenMWGrass/02_meshes/03_vegetation/Grass/FescueTall.usd@
                     )
                     {
                     }

@@ -8,6 +8,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string] $EngineCommit,
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string] $RemixCommit,
     [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9._-]+$')][string] $Tag,
+    [switch] $LegacyDisplayApi,
     [Parameter(Mandatory)][string] $OutputDirectory
 )
 
@@ -76,6 +77,7 @@ $manifest = [ordered] @{
     grass = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'grass-release.json') -Raw | ConvertFrom-Json
     water = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'water-release.json') -Raw | ConvertFrom-Json
 }
+if ($LegacyDisplayApi) { $manifest.engine['legacyDisplayApi'] = $true }
 $online = Join-Path $output 'release.json'
 [IO.File]::WriteAllText($online, ($manifest | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))
 $manifest.engine.source = $engineName

@@ -130,23 +130,57 @@ function Set-RTXPreviewDefaults {
 function Set-RTXWeatherDefaults {
     param([string] $Path)
 
-    $config = if (Test-Path -LiteralPath $Path -PathType Leaf) { [IO.File]::ReadAllText($Path) }
-        else { '# RTX Remix settings for this profile.' }
-    $defaults = [ordered] @{
-        'rtx.volumetrics.froxelGridResolutionScale' = '4'
-        'rtx.volumetrics.fogAmbientBrightness' = '1'
+    $exists = Test-Path -LiteralPath $Path -PathType Leaf
+    $original = if ($exists) { [IO.File]::ReadAllText($Path) } else { '' }
+    $config = if ($exists) { $original } else { '# RTX Remix settings for this profile.' }
+    $oldStock = $exists -and (Get-FileHash -LiteralPath $Path).Hash -eq
+        'D0B9F136958B4AFFCD6104512057BE2B5F248CB3523AD2A30EF97D785BEE997D'
+    $userPath = Join-Path (Split-Path -Parent $Path) 'user.conf'
+    $userOriginal = if (Test-Path -LiteralPath $userPath -PathType Leaf) { [IO.File]::ReadAllText($userPath) } else { '' }
+    $user = $userOriginal
+    if ($oldStock) {
+        $config = $config.Replace('rtx.volumetrics.froxelGridResolutionScale = 4', 'rtx.volumetrics.froxelGridResolutionScale = 3')
+        $user = [regex]::Replace($user, '(?m)^rtx\.volumetrics\.froxelGridResolutionScale[ \t]*=[ \t]*4[ \t]*(?=\r?$)',
+            'rtx.volumetrics.froxelGridResolutionScale = 3')
+        $user = [regex]::Replace($user, '(?m)^rtx\.volumetrics\.enable[ \t]*=[ \t]*True[ \t]*(?:\r?\n|$)', '')
+    }
+    $config = [regex]::Replace($config, '(?m)^rtx\.atmosphere\.sunIlluminance[ \t]*=[ \t]*24,[ \t]*20,[ \t]*14[ \t]*(?=\r?$)',
+        'rtx.atmosphere.sunIlluminance = 20.5, 20.5, 20.5')
+    $userDefaults = [ordered] @{
+        'rtx.volumetrics.froxelGridResolutionScale' = '3'
         'rtx.volumetrics.fogDensityDecoupleFromColor' = 'True'
         'rtx.volumetrics.fogDensityReferenceTransmittance' = '0.8'
+        'rtx.atmosphere.nightGainStops' = '8'
+    }
+    $userAdditions = foreach ($key in $userDefaults.Keys) {
+        $prefix = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=[ \t]*'
+        $pattern = $prefix + '([^\r\n]+)(?:\r?\n|$)'
+        $stored = [regex]::Matches($config, $pattern)
+        if ($user -notmatch $prefix) {
+            $value = if ($stored.Count) { $stored[$stored.Count - 1].Groups[1].Value.Trim() } else { $userDefaults[$key] }
+            "$key = $value"
+        }
+        $config = [regex]::Replace($config, $pattern, '')
+    }
+    if ($userAdditions) {
+        $user = (($user.TrimEnd("`r", "`n"), ($userAdditions -join "`r`n")) -join "`r`n").TrimStart("`r", "`n") + "`r`n"
+    }
+    if ($user -cne $userOriginal) { Write-InstallFile $userPath $user }
+    $defaults = [ordered] @{
+        'rtx.volumetrics.fogAmbientBrightness' = '1'
+        'rtx.bloom.burnIntensity' = '0.3'
+        'rtx.bloom.steps' = '3'
         'rtx.weather.followGame' = 'True'
         # Remix resolves this setting relative to Versions/<release>/Engine.
         'rtx.weather.presetDirectory' = '../../../Profile/rtx-remix/weather'
         'rtx.atmosphere.timeCycleEnable' = 'False'
+        'rtx.atmosphere.sunSize' = '0.82'
+        'rtx.atmosphere.sunIlluminance' = '20.5, 20.5, 20.5'
         'rtx.atmosphere.realMoonEnabled' = 'False'
         'rtx.atmosphere.moon0.angularDiameter' = '3.5'
         'rtx.atmosphere.moon1.angularDiameter' = '10.0'
         'rtx.atmosphere.moon0.color' = '0.4, 0.4, 0.4'
         'rtx.atmosphere.moon1.color' = '0.08, 0.08, 0.08'
-        'rtx.atmosphere.nightGainStops' = '8'
     }
     $missing = foreach ($key in $defaults.Keys) {
         if ($config -notmatch ('(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=')) {
@@ -154,8 +188,9 @@ function Set-RTXWeatherDefaults {
         }
     }
     if ($missing) {
-        Write-InstallFile $Path ($config.TrimEnd("`r", "`n") + "`r`n" + ($missing -join "`r`n") + "`r`n")
+        $config = $config.TrimEnd("`r", "`n") + "`r`n" + ($missing -join "`r`n") + "`r`n"
     }
+    if ($config -cne $original) { Write-InstallFile $Path $config }
 }
 
 function Install-WeatherPresets {
@@ -163,9 +198,18 @@ function Install-WeatherPresets {
 
     $target = Join-Path $Profile 'rtx-remix\weather'
     [IO.Directory]::CreateDirectory($target) | Out-Null
+    $previousDefaults = @{
+        'OpenMW-clear.conf' = @('384F772771F0474E06E99A06DC2CFA8923E2FC01A7D4F24EEE367A6E8091A434',
+            '579E931533206E2992A2BB7C1E9CFACA7291365B0DA1E3C587D5420EC3529480')
+        'OpenMW-partlyCloudy.conf' = @('0D2F3AA4BDE258E04962E9DB763478E19C1E9F783AFC93ECF2720863BFEF81A7',
+            'FB05F3276B1BACA5AB14789D83B2AA5EF7710B495E02E5C557F663AA5A9A0272')
+    }
     foreach ($preset in (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'weather') -Filter '*.conf' -File)) {
         $path = Join-Path $target $preset.Name
-        if (!(Test-Path -LiteralPath $path)) { Write-InstallFile $path ([IO.File]::ReadAllText($preset.FullName)) }
+        if (!(Test-Path -LiteralPath $path) -or ($previousDefaults.ContainsKey($preset.Name) -and
+            (Get-FileHash -LiteralPath $path).Hash -in $previousDefaults[$preset.Name])) {
+            Write-InstallFile $path ([IO.File]::ReadAllText($preset.FullName))
+        }
     }
 }
 
@@ -347,6 +391,13 @@ try {
         [IO.Directory]::Move($source, $waterFolder)
         Write-Host "Installed the animated water texture in $waterFolder"
     }
+    if ($water -and $water.PSObject.Properties['credits']) {
+        $waterCredits = Join-Path $waterFolder 'CREDITS.txt'
+        if ((Test-Path -LiteralPath $waterCredits -PathType Leaf) -and
+            [IO.File]::ReadAllText($waterCredits).TrimEnd() -ceq 'Animated water normal map by E-Man. Included in OpenMW RTX with permission.') {
+            Write-InstallFile $waterCredits ($water.credits.TrimEnd() + [Environment]::NewLine)
+        }
+    }
 
     foreach ($script in 'Start-OpenMW-RTX.ps1', 'Uninstall-OpenMW-RTX.ps1', 'OpenMW-RTX-Shortcuts.ps1') {
         Write-InstallFile (Join-Path $InstallRoot $script) ([IO.File]::ReadAllText((Join-Path $PSScriptRoot $script)))
@@ -396,10 +447,13 @@ if errorlevel 1 pause
     $grassLayer = Join-Path $grassFolder 'mod.usda'
     $grassHashes = Join-Path $grassFolder 'grasshashes.json'
     $upgradeFrom = if ($grass -and $grass.PSObject.Properties['upgradeFrom']) { $grass.upgradeFrom }
-    $upgradeGrass = $upgradeFrom -and (Test-Path -LiteralPath $grassLayer -PathType Leaf) -and
-        (Test-Path -LiteralPath $grassHashes -PathType Leaf) -and
-        (Get-FileHash -LiteralPath $grassLayer).Hash -eq $upgradeFrom.layer -and
-        (Get-FileHash -LiteralPath $grassHashes).Hash -eq $upgradeFrom.hashes
+    $upgradeGrass = $false
+    if ($upgradeFrom -and (Test-Path -LiteralPath $grassLayer -PathType Leaf) -and
+        (Test-Path -LiteralPath $grassHashes -PathType Leaf)) {
+        $layerHash = (Get-FileHash -LiteralPath $grassLayer).Hash
+        $meshManifestHash = (Get-FileHash -LiteralPath $grassHashes).Hash
+        $upgradeGrass = [bool](@($upgradeFrom) | Where-Object { $_.layer -eq $layerHash -and $_.hashes -eq $meshManifestHash })
+    }
     if ($grass -and ($OfferGrass -or $WithGrass -or $upgradeGrass)) {
         if ((Test-Path -LiteralPath $grassFolder) -and !$upgradeGrass) {
             Write-Host "Kept your existing grass folder at $grassFolder"
@@ -408,15 +462,29 @@ if errorlevel 1 pause
                 if (!$stage) { $stage = New-InstallStage $versions }
                 Write-Host 'Downloading the optional grass pack...'
                 $source = Join-Path (Expand-PreviewAddon $grass 'Grass' $stage) 'OpenMWGrass'
-                if (!(Test-Path -LiteralPath (Join-Path $source 'mod.usda') -PathType Leaf) -or
-                    !(Test-Path -LiteralPath (Join-Path $source 'EManMorrowind_RTX') -PathType Container)) {
-                    throw 'The grass archive is missing its layer or asset folder.'
+                $sourceLayer = Join-Path $source 'mod.usda'
+                if (!(Test-Path -LiteralPath $sourceLayer -PathType Leaf)) { throw 'The grass archive is missing its layer.' }
+                $layer = [IO.File]::ReadAllText($sourceLayer)
+                $assetRefs = [regex]::Matches($layer, '@\./((?:OpenMWGrass|EManMorrowind_RTX)/[^@\r\n]+)@')
+                if (!$assetRefs.Count -or ($assetRefs | Where-Object {
+                    !(Test-Path -LiteralPath (Join-Path $source $_.Groups[1].Value) -PathType Leaf)
+                })) {
+                    throw 'The grass archive is missing its referenced assets.'
                 }
                 if ($upgradeGrass) {
+                    $assetName = ($assetRefs[0].Groups[1].Value -split '/')[0]
+                    $assetFolder = Join-Path $grassFolder $assetName
+                    if (!(Test-Path -LiteralPath $assetFolder -PathType Container)) {
+                        [IO.Directory]::Move((Join-Path $source $assetName), $assetFolder)
+                    }
                     $previousHashes = [IO.File]::ReadAllText($grassHashes)
                     Write-InstallFile $grassHashes ([IO.File]::ReadAllText((Join-Path $source 'grasshashes.json')))
                     try {
-                        Write-InstallFile $grassLayer ([IO.File]::ReadAllText((Join-Path $source 'mod.usda')))
+                        $sourceCredits = Join-Path $source 'CREDITS.txt'
+                        if (Test-Path -LiteralPath $sourceCredits -PathType Leaf) {
+                            Write-InstallFile (Join-Path $grassFolder 'CREDITS.txt') ([IO.File]::ReadAllText($sourceCredits))
+                        }
+                        Write-InstallFile $grassLayer $layer
                     } catch {
                         Write-InstallFile $grassHashes $previousHashes
                         throw
