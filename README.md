@@ -1,14 +1,93 @@
 # OpenMW RTX — loose files
 
-Configuration, replacement layers and tooling for running **OpenMW** under **RTX Remix** with full path
-tracing. This repository holds only the text: no meshes, no textures, no captures.
+OpenMW RTX is a standalone Windows x64 build of OpenMW with the RTX Remix renderer. Use your own
+copy of **Morrowind** and choose your own mods. The installer creates a separate launcher and profile
+for OpenMW RTX, so it can run alongside an existing OpenMW installation.
 
-The two programs live elsewhere:
+## Install the Windows preview
 
-- engine — [BrunchyChineapple/openmwrtx](https://github.com/BrunchyChineapple/openmwrtx), branch
-  `feature/remix-api-backend`
-- runtime — [BrunchyChineapple/dxvk-remix-remixplus_OpenMW](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW),
-  branch `feature/openmw-numos3sync`
+Use Windows x64 with an RTX-capable NVIDIA GPU and the
+[Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+The preview was built from fresh Windows checkouts and tested through a base-game start in Seyda
+Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
+
+1. Download and extract `openmw-rtx-setup-win-x64.zip` from the [OpenMW RTX releases](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases).
+2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
+   The installer checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the two x64
+   archives pinned in the release manifest.
+3. Run **OpenMW RTX.cmd** in `%LOCALAPPDATA%\Programs\OpenMW-RTX`. The installer prints the path.
+
+The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
+`Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.
+Use the created launcher to start with that profile. Updates retain the profile and activate a
+separate pair of binaries only after both archive checks pass.
+
+Add your chosen OpenMW mods with `data=` and `content=` entries in `Profile\openmw.cfg`. Enable
+groundcover plugins with `groundcover=` where the mod's instructions call for it. Vanilla Morrowind
+replacers and OpenMW mods can be used through their usual data paths; how a particular PBR material
+looks depends on what the renderer supports. Remix USD replacements are an additional option.
+[OpenMW's guide to data paths and profiles](https://openmw.readthedocs.io/en/stable/reference/modding/paths.html)
+
+## Build from source
+
+Use the snapshots below for this preview. The commit pins keep the source fixed when the branches advance.
+
+| Component | Branch | Tested source |
+|---|---|---|
+| OpenMW engine | [`codex/openmw-upstream-2026-12-03`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/openmw-upstream-2026-12-03) | [`a61f5979ea54`](https://github.com/BrunchyChineapple/openmwrtx/tree/a61f5979ea54f5a339ae3f4c6e1caad617466e83) |
+| Remix runtime | [`codex/openmw-playtest-parity-2026-12-03`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/openmw-playtest-parity-2026-12-03) | [`741c81283db4`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/741c81283db4abb95e5c3cfc20061971de88409a) |
+
+Use a fresh directory whose path contains no spaces for the source builds. Install Visual Studio 2022
+with Desktop development with C++, the Windows SDK, Git for Windows, 7-Zip, CMake, Ninja, Meson, and
+the Vulkan SDK. Add Git Bash, 7-Zip and `vswhere.exe` to PATH for the OpenMW dependency script.
+The engine uses the pinned vcpkg and Qt packages from OpenMW's dependency bootstrap. The Remix
+script sets up MSVC and downloads its pinned Packman dependencies.
+
+Run the following in PowerShell from your new build directory.
+
+```powershell
+$workspace = (Get-Location).Path
+git clone https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files.git Setup
+git clone --branch codex/openmw-upstream-2026-12-03 https://github.com/BrunchyChineapple/openmwrtx.git OpenMW
+git -C OpenMW switch --detach a61f5979ea54f5a339ae3f4c6e1caad617466e83
+git clone --branch codex/openmw-playtest-parity-2026-12-03 --recurse-submodules https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW.git Remix
+git -C Remix switch --detach 741c81283db4abb95e5c3cfc20061971de88409a
+git -C Remix submodule update --init --recursive
+
+$env:Path = 'C:\Program Files\7-Zip;C:\Program Files\Git\bin;C:\Program Files (x86)\Microsoft Visual Studio\Installer;' + $env:Path
+Push-Location OpenMW
+bash CI/before_script.msvc.sh -v 2022 -p Win64 -N -c Release -V
+Set-Location MSVC2022_64_Ninja
+. .\ActivateMSVC.ps1
+cmake --build . --config RelWithDebInfo --parallel 12
+cmake --install . --config RelWithDebInfo --prefix "$workspace/Engine-stage"
+Pop-Location
+
+Push-Location Remix
+$env:PM_PACKAGES_ROOT = "$workspace/packman-cache"
+.\scripts\build.ps1 -Flavor release -Jobs 4 -MesonArgs '-Denable_d3d11=true','-Denable_dxgi=true'
+Pop-Location
+```
+
+Enable both Remix options shown above. The unified runtime exports D3D11 and DXGI entry points from
+`d3d9.dll`, so the default options on this snapshot leave those symbols unresolved at link time.
+
+The engine payload is `Engine-stage` and the Remix payload is `Remix\_output`. Keep the full Remix
+payload together so the engine can load the runtime DLL and its dependencies. The
+[`New-ReleaseBundle.ps1`](installer/New-ReleaseBundle.ps1) script produces both ZIPs and the installer ZIP.
+For a local test, use the generated `release-offline.json` and a separate installation directory.
+
+```powershell
+& "$workspace/Setup/installer/New-ReleaseBundle.ps1" `
+  -EngineDirectory "$workspace/Engine-stage" -EngineSource "$workspace/OpenMW" `
+  -RemixDirectory "$workspace/Remix/_output" -RemixSource "$workspace/Remix" `
+  -EngineCommit a61f5979ea54f5a339ae3f4c6e1caad617466e83 `
+  -RemixCommit 741c81283db4abb95e5c3cfc20061971de88409a `
+  -Tag local-preview -OutputDirectory "$workspace/Release-files"
+& "$workspace/Setup/installer/Install-OpenMW-RTX.ps1" `
+  -Morrowind 'C:\Games\Morrowind' -InstallRoot "$workspace/Installed-RTX-Test" `
+  -ManifestPath "$workspace/Release-files/release-offline.json"
+```
 
 ## What is here
 
@@ -33,7 +112,21 @@ clover and hair-moss children at 2,282,108 and 2,100,976 triangles. Together, 12
 from third-party asset packs. Either supply your own copies or delete those two lines. USD will warn about a
 missing sublayer and carry on, so a partial set still loads.
 
-## Getting the grass working
+## Optional grass and water
+
+The base build uses OpenMW's water geometry with a translucent Remix water material. It can render
+water with the base game data. The grass layer is a separate addition. It requires the matching
+groundcover meshes and the referenced grass prototypes from the `EManMorrowind_RTX` asset pack.
+The setup ZIP includes the authored grass layer and its hash manifest. Obtain the prototype files
+and their dependencies from the asset author.
+
+To enable the distributed layer, run `Enable-OpenMWRTXGrass.ps1` from the setup ZIP's
+`optional-grass` directory with `-AssetPack 'C:\path\to\EManMorrowind_RTX'`. The helper checks
+the referenced grass prototypes and creates `Profile\rtx-remix\mods\OpenMWGrass\mod.usda`
+using that asset folder. Use the groundcover mods of your choice. Existing replacements apply
+when the mesh hashes match. Regenerate the layer for different meshes.
+
+### Regenerate the grass layer
 
 Replacements bind to the **mesh hash** the engine computes for each groundcover model, so the layer only works
 if your hashes match. They will if you use the same grass mods; otherwise regenerate.
@@ -62,7 +155,7 @@ Two numbers in there were measured rather than chosen, and both matter if you ad
   micromap arrays. That alone kept an OMM request near a gigabyte, and an OMM budget of zero makes every grass
   blade cost a full transparency hit on every ray.
 
-## Launchers
+## Older development launchers
 
 ```
 run.cmd                  RelWithDebInfo, composited      the debugging default
@@ -72,9 +165,8 @@ run-release-present.cmd  Release, Remix presents         what an end user gets
 ```
 
 Remix presenting to the screen itself is the only arrangement in which **DLSS Frame Generation** reaches the
-display, and that is structural rather than a setting: interpolated frames are produced during Remix's present
-and exist only inside its swapchain, so a host that displays the path tracer's output discards them. All the
-launchers forward their arguments, so `run-release-present.cmd newgame` works.
+display: interpolated frames are produced during Remix's present and exist inside its swapchain. The
+standalone launcher uses Remix presentation and supplies the isolated profile paths at startup.
 
 ## Diagnostics
 
