@@ -115,16 +115,18 @@ missing sublayer and carry on, so a partial set still loads.
 ## Optional grass and water
 
 The base build uses OpenMW's water geometry with a translucent Remix water material. It can render
-water with the base game data. The grass layer is a separate addition. It requires the matching
-groundcover meshes and the referenced grass prototypes from the `EManMorrowind_RTX` asset pack.
-The setup ZIP includes the authored grass layer and its hash manifest. Obtain the prototype files
-and their dependencies from the asset author.
+water with the base game data.
 
-To enable the distributed layer, run `Enable-OpenMWRTXGrass.ps1` from the setup ZIP's
-`optional-grass` directory with `-AssetPack 'C:\path\to\EManMorrowind_RTX'`. The helper checks
-the referenced grass prototypes and creates `Profile\rtx-remix\mods\OpenMWGrass\mod.usda`
-using that asset folder. Use the groundcover mods of your choice. Existing replacements apply
-when the mesh hashes match. Regenerate the layer for different meshes.
+[Download the optional grass add-on](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.1/openmw-rtx-grass-addon.zip)
+and extract it to `Profile\rtx-remix\mods` in your OpenMW RTX installation. The extracted layer
+should be at `Profile\rtx-remix\mods\OpenMWGrass\mod.usda`. The ZIP contains this project's placement
+layer and mesh hashes, plus E-Man's ten grass prototypes and their dependencies, included with permission.
+
+In `Profile\settings.cfg`, set `enabled = true` under `[Groundcover]`. Choose your own
+`groundcover=` plugins in `Profile\openmw.cfg`. Existing replacements apply when the mesh hashes match.
+Regenerate the layer for different meshes.
+Players who already have the compatible asset pack can also use the setup ZIP's
+`Enable-OpenMWRTXGrass.ps1` helper with their existing `-AssetPack` path.
 
 ### Regenerate the grass layer
 
