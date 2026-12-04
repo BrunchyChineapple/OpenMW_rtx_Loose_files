@@ -83,7 +83,7 @@ $manifest.remix.source = $remixName
 [IO.File]::WriteAllText((Join-Path $output 'release-offline.json'), ($manifest | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))
 
 $setup = @{ 'release.json' = $online }
-foreach ($file in 'Install OpenMW RTX.cmd', 'Install-OpenMW-RTX.ps1', 'Start-OpenMW-RTX.ps1') {
+foreach ($file in 'Install OpenMW RTX.cmd', 'Install-OpenMW-RTX.ps1', 'Start-OpenMW-RTX.ps1', 'Uninstall-OpenMW-RTX.ps1') {
     $setup[$file] = Join-Path $PSScriptRoot $file
 }
 $distribution = Split-Path -Parent $PSScriptRoot

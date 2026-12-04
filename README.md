@@ -11,7 +11,7 @@ Use Windows x64 with an RTX-capable NVIDIA GPU and the
 The preview was built from fresh Windows checkouts and tested through a base-game start in Seyda
 Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.3/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.4/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
@@ -25,12 +25,24 @@ The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, a
 Both entry points use that profile, including when you select **Play** from the RTX launcher.
 Updates keep the existing RTX profile and saves. Terrain compositing defaults to on for this
 profile, which blends landscape textures before they are submitted to Remix.
+The standalone profile also fills in the daytime fog settings in `Profile\rtx.conf`, keeping
+values you have already set.
 
 Add your chosen OpenMW mods with `data=` and `content=` entries in `Profile\openmw.cfg`. Enable
 groundcover plugins with `groundcover=` where the mod's instructions call for it. Vanilla Morrowind
 replacers and OpenMW mods can be used through their usual data paths; how a particular PBR material
 looks depends on what the renderer supports. Remix USD replacements are an additional option.
 [OpenMW's guide to data paths and profiles](https://openmw.readthedocs.io/en/stable/reference/modding/paths.html)
+
+### Uninstall
+
+Run **Uninstall OpenMW RTX.cmd** from the same folder as the RTX launcher. It removes the standalone
+engine and runtime and keeps your `Profile`, including saves, settings, and mods. Reinstall in the
+same folder to use that profile again.
+
+To remove the profile as well, close OpenMW RTX, open PowerShell in the installation directory, and run
+`.\Uninstall-OpenMW-RTX.ps1 -InstallRoot (Get-Location).Path -RemoveProfile`. Setup also includes
+this PowerShell script if you want to provide the installation path explicitly.
 
 ## Build from source
 
@@ -39,7 +51,7 @@ Use the snapshots below for this preview. The commit pins keep the source fixed 
 | Component | Branch | Tested source |
 |---|---|---|
 | OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`00ecf11e31aa`](https://github.com/BrunchyChineapple/openmwrtx/tree/00ecf11e31aa2bb570f0f2185b247a37a80d4561) |
-| Remix runtime | [`codex/openmw-playtest-parity-2026-12-03`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/openmw-playtest-parity-2026-12-03) | [`741c81283db4`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/741c81283db4abb95e5c3cfc20061971de88409a) |
+| Remix runtime | [`codex/standalone-grass-2026-12-04`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/standalone-grass-2026-12-04) | [`d62bf5b40be2`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/d62bf5b40be26d859f078dc1f1edc62cdb0eb896) |
 
 Use a fresh directory whose path contains no spaces for the source builds. Install Visual Studio 2022
 with Desktop development with C++, the Windows SDK, Git for Windows, 7-Zip, CMake, Ninja, Meson, and
@@ -54,8 +66,8 @@ $workspace = (Get-Location).Path
 git clone https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files.git Setup
 git clone --branch codex/standalone-water-2026-12-04 https://github.com/BrunchyChineapple/openmwrtx.git OpenMW
 git -C OpenMW switch --detach 00ecf11e31aa2bb570f0f2185b247a37a80d4561
-git clone --branch codex/openmw-playtest-parity-2026-12-03 --recurse-submodules https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW.git Remix
-git -C Remix switch --detach 741c81283db4abb95e5c3cfc20061971de88409a
+git clone --branch codex/standalone-grass-2026-12-04 --recurse-submodules https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW.git Remix
+git -C Remix switch --detach d62bf5b40be26d859f078dc1f1edc62cdb0eb896
 git -C Remix submodule update --init --recursive
 
 $env:Path = 'C:\Program Files\7-Zip;C:\Program Files\Git\bin;C:\Program Files (x86)\Microsoft Visual Studio\Installer;' + $env:Path
@@ -86,7 +98,7 @@ For a local test, use the generated `release-offline.json` and a separate instal
   -EngineDirectory "$workspace/Engine-stage" -EngineSource "$workspace/OpenMW" `
   -RemixDirectory "$workspace/Remix/_output" -RemixSource "$workspace/Remix" `
   -EngineCommit 00ecf11e31aa2bb570f0f2185b247a37a80d4561 `
-  -RemixCommit 741c81283db4abb95e5c3cfc20061971de88409a `
+  -RemixCommit d62bf5b40be26d859f078dc1f1edc62cdb0eb896 `
   -Tag local-preview -OutputDirectory "$workspace/Release-files"
 & "$workspace/Setup/installer/Install-OpenMW-RTX.ps1" `
   -Morrowind 'C:\Games\Morrowind' -InstallRoot "$workspace/Installed-RTX-Test" `

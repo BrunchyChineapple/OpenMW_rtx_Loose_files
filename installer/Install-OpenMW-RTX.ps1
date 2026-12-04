@@ -124,6 +124,27 @@ function Set-RTXPreviewDefaults {
     if ($changed) { Write-InstallFile $SettingsPath (($lines -join "`r`n") + "`r`n") }
 }
 
+function Set-RTXWeatherDefaults {
+    param([string] $Path)
+
+    $config = if (Test-Path -LiteralPath $Path -PathType Leaf) { [IO.File]::ReadAllText($Path) }
+        else { '# RTX Remix settings for this profile.' }
+    $defaults = [ordered] @{
+        'rtx.volumetrics.froxelGridResolutionScale' = '4'
+        'rtx.volumetrics.fogAmbientBrightness' = '1'
+        'rtx.volumetrics.fogDensityDecoupleFromColor' = 'True'
+        'rtx.volumetrics.fogDensityReferenceTransmittance' = '0.8'
+    }
+    $missing = foreach ($key in $defaults.Keys) {
+        if ($config -notmatch ('(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=')) {
+            "$key = $($defaults[$key])"
+        }
+    }
+    if ($missing) {
+        Write-InstallFile $Path ($config.TrimEnd("`r", "`n") + "`r`n" + ($missing -join "`r`n") + "`r`n")
+    }
+}
+
 function New-InstallStage {
     param([string] $Versions)
 
@@ -243,10 +264,7 @@ try {
         if (Test-Path -LiteralPath $localConfig -PathType Leaf) { Set-EngineProfile $localConfig }
     }
     Set-RTXPreviewDefaults (Join-Path $profile 'settings.cfg')
-    $runtimeConfig = Join-Path $profile 'rtx.conf'
-    if (!(Test-Path -LiteralPath $runtimeConfig -PathType Leaf)) {
-        Write-InstallFile $runtimeConfig "# Add your RTX Remix settings here.`r`nrtx.volumetrics.froxelGridResolutionScale = 4`r`n"
-    }
+    Set-RTXWeatherDefaults (Join-Path $profile 'rtx.conf')
 
     $waterFolder = Join-Path $profile 'rtx-remix\water'
     if ($water -and !(Test-Path -LiteralPath $waterFolder)) {
@@ -259,7 +277,9 @@ try {
         Write-Host "Installed the animated water texture in $waterFolder"
     }
 
-    Write-InstallFile (Join-Path $InstallRoot 'Start-OpenMW-RTX.ps1') ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Start-OpenMW-RTX.ps1')))
+    foreach ($script in 'Start-OpenMW-RTX.ps1', 'Uninstall-OpenMW-RTX.ps1') {
+        Write-InstallFile (Join-Path $InstallRoot $script) ([IO.File]::ReadAllText((Join-Path $PSScriptRoot $script)))
+    }
     Write-InstallFile (Join-Path $InstallRoot 'OpenMW RTX.cmd') @'
 @echo off
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OpenMW-RTX.ps1" %*
@@ -270,10 +290,16 @@ if errorlevel 1 pause
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OpenMW-RTX.ps1" -Launcher %*
 if errorlevel 1 pause
 '@
+    Write-InstallFile (Join-Path $InstallRoot 'Uninstall OpenMW RTX.cmd') @'
+@echo off
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0Uninstall-OpenMW-RTX.ps1" -InstallRoot "%~dp0."
+if errorlevel 1 pause
+'@
     Write-InstallFile (Join-Path $InstallRoot 'active-release.txt') ($id + "`r`n")
     Write-Host "Installed OpenMW RTX in $InstallRoot"
     Write-Host "Launch with $(Join-Path $InstallRoot 'OpenMW RTX.cmd')"
     Write-Host "Manage mods with $(Join-Path $InstallRoot 'OpenMW RTX Launcher.cmd')"
+    Write-Host "Uninstall with $(Join-Path $InstallRoot 'Uninstall OpenMW RTX.cmd')"
     Write-Host "Profile and mods are in $profile"
 
     $grassFolder = Join-Path $profile 'rtx-remix\mods\OpenMWGrass'
