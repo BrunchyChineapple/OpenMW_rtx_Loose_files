@@ -74,6 +74,7 @@ $manifest = [ordered] @{
     remix = [ordered] @{ source = "https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/releases/download/$Tag/$remixName"
         sha256 = (Get-FileHash -LiteralPath $remixZip).Hash; commit = $RemixCommit }
     grass = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'grass-release.json') -Raw | ConvertFrom-Json
+    water = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'water-release.json') -Raw | ConvertFrom-Json
 }
 $online = Join-Path $output 'release.json'
 [IO.File]::WriteAllText($online, ($manifest | ConvertTo-Json -Depth 4), [Text.UTF8Encoding]::new($false))

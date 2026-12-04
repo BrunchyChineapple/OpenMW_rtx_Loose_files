@@ -307,6 +307,7 @@ def main():
     body = ""
     geomTotal = 0
     placementsCovered = 0
+    aliasCount = 0
 
     for entry in entries:
         model, region = entry["model"], entry["region"]
@@ -365,12 +366,16 @@ def main():
             orientations.append(f"({real:.6f}, 0, 0, {k:.6f})")
             scales.append(f"({jitter:.6f}, {jitter:.6f}, {jitter:.6f})")
 
-        body += MESH_BLOCK.format(
+        block = MESH_BLOCK.format(
             model=model, region=region, placements=entry.get("placements", 0), foot=foot, top=top,
             asset=assetName, assetHeight=assetHeight, tris=tris, scale=scale, copies=copies,
             hash=entry["hash"], path=f"./EManMorrowind_RTX/{rel}",
             positions=", ".join(positions), orientations=", ".join(orientations),
             scales=", ".join(scales), protoIndices=", ".join("0" for _ in spots))
+        body += block
+        for alias in entry.get("aliases", []):
+            body += block.replace(entry["hash"], alias)
+            aliasCount += 1
 
         geomTotal += tris
         placementsCovered += entry.get("placements", 0)
@@ -384,7 +389,7 @@ def main():
         print(f"{r[0][:24]:24} {r[1][:16]:16} {r[2][:19]:19} {r[3]:6.3f} {r[4]:6.1f} "
               f"{r[5]:5d} {r[6]:6d} {r[7]:11,}")
     print("-" * 104)
-    print(f"{len(rows)} replacements, {geomTotal:,} triangles of geometry, "
+    print(f"{len(rows) + aliasCount} replacements, {geomTotal:,} triangles of geometry, "
           f"{placementsCovered:,} placements covered")
 
     if skipped:
@@ -394,7 +399,7 @@ def main():
             print(f"  {model:24} {region:16} {why}")
 
     out = PROJECT / LAYER_NAME
-    text = HEADER.format(stamp=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), entries=len(rows),
+    text = HEADER.format(stamp=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), entries=len(rows) + aliasCount,
                          placements=placementsCovered, ground=GROUND_Z, budget=args.budget,
                          seed=SEED) + body + "    }\n}\n"
 

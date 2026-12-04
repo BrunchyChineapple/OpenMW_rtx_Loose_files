@@ -77,12 +77,72 @@ function Write-InstallFile {
     } finally { [IO.File]::Delete($pending) }
 }
 
+function Set-EngineProfile {
+    param([string] $Path)
+
+    $original = [IO.File]::ReadAllText($Path)
+    $base = [regex]::Replace($original, '(?im)^[ \t]*(config|user-data|data-local)[ \t]*=[^\r\n]*(?:\r?\n|$)', '')
+    # OpenMW resolves these paths relative to Versions/<release>/Engine.
+    $profilePaths = @('config="../../../Profile"', 'user-data="../../../Profile"', 'data-local="../../../Profile/Data"')
+    $isolated = ($profilePaths -join "`r`n") + "`r`n" + $base
+    if ($isolated -cne $original) { Write-InstallFile $Path $isolated }
+}
+
+function Set-RTXPreviewDefaults {
+    param([string] $SettingsPath)
+
+    $original = if (Test-Path -LiteralPath $SettingsPath -PathType Leaf) { [IO.File]::ReadAllText($SettingsPath) } else { '' }
+    $lines = [Collections.Generic.List[string]]::new()
+    if ($original) { $lines.AddRange([string[]]($original.TrimEnd("`r", "`n") -split '\r?\n')) }
+    $defaults = [ordered] @{
+        # Cover near terrain as well as distant chunks. OpenMW's minimum Morrowind chunk size is 1/8 cell.
+        Terrain = [ordered] @{ 'composite map level' = '-3'; 'composite map resolution' = '512' }
+        Remix = [ordered] @{ 'terrain composite' = 'true'; 'cull margin' = '3072' }
+    }
+    $changed = $false
+    foreach ($section in $defaults.Keys) {
+        $start = $lines.FindIndex([Predicate[string]]{ param($line) $line.Trim() -eq "[$section]" })
+        if ($start -lt 0) {
+            if ($lines.Count -gt 0) { $lines.Add('') }
+            $lines.Add("[$section]")
+            $start = $lines.Count - 1
+        }
+        $end = $start + 1
+        $keys = @{}
+        while ($end -lt $lines.Count -and $lines[$end] -notmatch '^\s*\[') {
+            if ($lines[$end] -match '^\s*([^#;=]+?)\s*=') { $keys[$Matches[1].Trim()] = $true }
+            $end++
+        }
+        foreach ($key in $defaults[$section].Keys) {
+            if (!$keys.ContainsKey($key)) {
+                $lines.Insert($end, "$key = $($defaults[$section][$key])")
+                $end++
+                $changed = $true
+            }
+        }
+    }
+    if ($changed) { Write-InstallFile $SettingsPath (($lines -join "`r`n") + "`r`n") }
+}
+
 function New-InstallStage {
     param([string] $Versions)
 
     $path = Join-Path $Versions ('.install-' + [guid]::NewGuid().ToString('N'))
     [IO.Directory]::CreateDirectory($path) | Out-Null
     $path
+}
+
+function Expand-PreviewAddon {
+    param($Asset, [string] $Name, [string] $Stage)
+
+    if (!$Asset.source -or $Asset.sha256 -notmatch '^[0-9a-f]{64}$') {
+        throw "The $Name archive needs a download and SHA-256 checksum in the release manifest."
+    }
+    $zip = Join-Path $Stage "$Name.zip"
+    Get-ReleaseArchive $Asset 'OpenMW_rtx_Loose_files' $zip
+    $unpacked = Join-Path $Stage $Name
+    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $unpacked)
+    $unpacked
 }
 
 function Confirm-GrassDownload {
@@ -107,6 +167,7 @@ foreach ($asset in $manifest.engine, $manifest.remix) {
     }
 }
 $grass = if ($manifest.PSObject.Properties['grass']) { $manifest.grass }
+$water = if ($manifest.PSObject.Properties['water']) { $manifest.water }
 if ($WithGrass -and !$grass) { throw 'This release manifest does not include the optional grass pack.' }
 $InstallRoot = [IO.Path]::GetFullPath($InstallRoot)
 $marker = Join-Path $InstallRoot '.openmw-rtx-install'
@@ -156,6 +217,7 @@ try {
         if (!(Test-Path -LiteralPath (Join-Path $payload 'Engine\resources') -PathType Container)) {
             throw 'The OpenMW archive is missing its resources directory.'
         }
+        Set-EngineProfile (Join-Path $payload 'Engine\openmw.cfg')
         Copy-Item -LiteralPath $ManifestPath -Destination (Join-Path $payload 'release.json')
         [IO.Directory]::Move($payload, $version)
     }
@@ -174,9 +236,27 @@ try {
         $quotedLocal = (Join-Path $profile 'Data').Replace('&', '&&')
         Write-InstallFile $config "data=`"$quotedData`"`r`ndata-local=`"$quotedLocal`"`r`nfallback-archive=Morrowind.bsa`r`ncontent=Morrowind.esm`r`n"
     }
+    Get-ChildItem -LiteralPath $versions -Directory | Where-Object {
+        $_.Name -match '^[0-9a-f]{16}-[0-9a-f]{16}$' -and !($_.Attributes -band [IO.FileAttributes]::ReparsePoint)
+    } | ForEach-Object {
+        $localConfig = Join-Path $_.FullName 'Engine\openmw.cfg'
+        if (Test-Path -LiteralPath $localConfig -PathType Leaf) { Set-EngineProfile $localConfig }
+    }
+    Set-RTXPreviewDefaults (Join-Path $profile 'settings.cfg')
     $runtimeConfig = Join-Path $profile 'rtx.conf'
     if (!(Test-Path -LiteralPath $runtimeConfig -PathType Leaf)) {
         Write-InstallFile $runtimeConfig "# Add your RTX Remix settings here.`r`nrtx.volumetrics.froxelGridResolutionScale = 4`r`n"
+    }
+
+    $waterFolder = Join-Path $profile 'rtx-remix\water'
+    if ($water -and !(Test-Path -LiteralPath $waterFolder)) {
+        if (!$stage) { $stage = New-InstallStage $versions }
+        $source = Join-Path (Expand-PreviewAddon $water 'Water' $stage) 'water'
+        if (!(Test-Path -LiteralPath (Join-Path $source 'CommonWaterNormalsFlipbook.dds') -PathType Leaf)) {
+            throw 'The water archive is missing its normal-map flipbook.'
+        }
+        [IO.Directory]::Move($source, $waterFolder)
+        Write-Host "Installed the animated water texture in $waterFolder"
     }
 
     Write-InstallFile (Join-Path $InstallRoot 'Start-OpenMW-RTX.ps1') ([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Start-OpenMW-RTX.ps1')))
@@ -185,32 +265,49 @@ try {
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OpenMW-RTX.ps1" %*
 if errorlevel 1 pause
 '@
+    Write-InstallFile (Join-Path $InstallRoot 'OpenMW RTX Launcher.cmd') @'
+@echo off
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OpenMW-RTX.ps1" -Launcher %*
+if errorlevel 1 pause
+'@
     Write-InstallFile (Join-Path $InstallRoot 'active-release.txt') ($id + "`r`n")
     Write-Host "Installed OpenMW RTX in $InstallRoot"
     Write-Host "Launch with $(Join-Path $InstallRoot 'OpenMW RTX.cmd')"
+    Write-Host "Manage mods with $(Join-Path $InstallRoot 'OpenMW RTX Launcher.cmd')"
     Write-Host "Profile and mods are in $profile"
 
-    if ($grass -and ($OfferGrass -or $WithGrass)) {
-        $grassFolder = Join-Path $profile 'rtx-remix\mods\OpenMWGrass'
-        if (Test-Path -LiteralPath $grassFolder) {
+    $grassFolder = Join-Path $profile 'rtx-remix\mods\OpenMWGrass'
+    $grassLayer = Join-Path $grassFolder 'mod.usda'
+    $grassHashes = Join-Path $grassFolder 'grasshashes.json'
+    $upgradeFrom = if ($grass -and $grass.PSObject.Properties['upgradeFrom']) { $grass.upgradeFrom }
+    $upgradeGrass = $upgradeFrom -and (Test-Path -LiteralPath $grassLayer -PathType Leaf) -and
+        (Test-Path -LiteralPath $grassHashes -PathType Leaf) -and
+        (Get-FileHash -LiteralPath $grassLayer).Hash -eq $upgradeFrom.layer -and
+        (Get-FileHash -LiteralPath $grassHashes).Hash -eq $upgradeFrom.hashes
+    if ($grass -and ($OfferGrass -or $WithGrass -or $upgradeGrass)) {
+        if ((Test-Path -LiteralPath $grassFolder) -and !$upgradeGrass) {
             Write-Host "Kept your existing grass folder at $grassFolder"
-        } elseif ($WithGrass -or (Confirm-GrassDownload)) {
+        } elseif ($upgradeGrass -or $WithGrass -or (Confirm-GrassDownload)) {
             try {
-                if (!$grass.source -or $grass.sha256 -notmatch '^[0-9a-f]{64}$') {
-                    throw 'The grass pack needs a download and SHA-256 checksum in the release manifest.'
-                }
                 if (!$stage) { $stage = New-InstallStage $versions }
                 Write-Host 'Downloading the optional grass pack...'
-                $zip = Join-Path $stage 'Grass.zip'
-                Get-ReleaseArchive $grass 'OpenMW_rtx_Loose_files' $zip
-                $unpacked = Join-Path $stage 'Grass'
-                [IO.Compression.ZipFile]::ExtractToDirectory($zip, $unpacked)
-                $source = Join-Path $unpacked 'OpenMWGrass'
+                $source = Join-Path (Expand-PreviewAddon $grass 'Grass' $stage) 'OpenMWGrass'
                 if (!(Test-Path -LiteralPath (Join-Path $source 'mod.usda') -PathType Leaf) -or
                     !(Test-Path -LiteralPath (Join-Path $source 'EManMorrowind_RTX') -PathType Container)) {
                     throw 'The grass archive is missing its layer or asset folder.'
                 }
-                [IO.Directory]::Move($source, $grassFolder)
+                if ($upgradeGrass) {
+                    $previousHashes = [IO.File]::ReadAllText($grassHashes)
+                    Write-InstallFile $grassHashes ([IO.File]::ReadAllText((Join-Path $source 'grasshashes.json')))
+                    try {
+                        Write-InstallFile $grassLayer ([IO.File]::ReadAllText((Join-Path $source 'mod.usda')))
+                    } catch {
+                        Write-InstallFile $grassHashes $previousHashes
+                        throw
+                    }
+                } else {
+                    [IO.Directory]::Move($source, $grassFolder)
+                }
                 Write-Host "Installed the optional grass pack in $grassFolder"
                 Write-Host 'Enable your chosen groundcover plugins in your OpenMW RTX profile.'
             } catch {

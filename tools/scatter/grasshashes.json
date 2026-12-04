@@ -80,6 +80,9 @@
     "region": "Azura's Coast"
   },
   "3B853C24319FBE59": {
+    "aliases": [
+      "8E5ED7C5FDC22649"
+    ],
     "baseZ": -27.7311,
     "extentX": 20.2506,
     "extentY": 19.53,

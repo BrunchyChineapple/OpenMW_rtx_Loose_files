@@ -1,4 +1,8 @@
 {
-  "source": "https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.1/openmw-rtx-grass-addon.zip",
-  "sha256": "a31712b3c2c6391473ff26e1e6fbde2c4f181921a9afd5118f131386fe1cdded"
+  "source": "https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.3/openmw-rtx-grass-addon.zip",
+  "sha256": "418bf9965db0c7dcfc4a008d39712f4b60df7c2e7a88a097cb52c19c475cb871",
+  "upgradeFrom": {
+    "layer": "5ac202983d227d6e8c15bd04ee7d036ca25394a7090be59b846d5cbafb7d1650",
+    "hashes": "8e5e6550970945c972af9850844d8742d09d7de62e45e09b4101a686f82ac8dc"
+  }
 }

@@ -10,7 +10,7 @@
 
 # OpenMW groundcover, replaced with clusters of the scatter pack's grass.
 #
-# Written by grasslayer.py on 2026-08-10 08:25 from 45 harvested mesh hashes covering 2,612,336
+# Written by grasslayer.py on 2026-08-10 08:25 from 46 harvested mesh hashes covering 2,612,336
 # placements. Hashes and patch dimensions come from the engine's own [Remix grass] log lines, accumulated
 # across runs by grassharvest.py. The ground plane, local z -23.00, was measured from the groundcover
 # plugins against LAND heights. Asset heights, floors and triangle counts are read from the USD stages as this
@@ -664,6 +664,32 @@ over "RootNode"
                 float3[] scales = [(1.108922, 1.108922, 1.108922)]
                 int[] protoIndices = [0]
                 custom rel prototypes = </RootNode/meshes/mesh_3B853C24319FBE59/instances/Prototypes/proto_0>
+                def Scope "Prototypes"
+                {
+                    def Xform "proto_0" (
+                        kind = "component"
+                        prepend references = @./EManMorrowind_RTX/02_meshes/03_vegetation/Grass/NettleTall.usd@
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        # rem_bc_grass_02.nif -- Bitter Coast, 34,835 placements
+        # patch 20 units across, blades to z 10.61; NettleTall 34.3 tall natively,
+        # 1014 tris, scale 0.980 -> 1 instances sharing one geometry
+        over "mesh_8E5ED7C5FDC22649" (
+            references = None
+        )
+        {
+            def PointInstancer "instances"
+            {
+                point3f[] positions = [(0.000, 0.000, -20.572)]
+                quath[] orientations = [(0.024946, 0, 0, 0.999689)]
+                float3[] scales = [(1.108922, 1.108922, 1.108922)]
+                int[] protoIndices = [0]
+                custom rel prototypes = </RootNode/meshes/mesh_8E5ED7C5FDC22649/instances/Prototypes/proto_0>
                 def Scope "Prototypes"
                 {
                     def Xform "proto_0" (
