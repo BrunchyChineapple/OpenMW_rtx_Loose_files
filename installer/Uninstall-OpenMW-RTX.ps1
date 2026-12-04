@@ -7,6 +7,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'OpenMW-RTX-Shortcuts.ps1')
 $root = Get-Item -LiteralPath $InstallRoot -Force
 $marker = Join-Path $root.FullName '.openmw-rtx-install'
 $signature = Get-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue
@@ -60,7 +61,10 @@ try {
     if ($versionDir -and (!$versionDir.PSIsContainer -or ($versionDir.Attributes -band [IO.FileAttributes]::ReparsePoint))) {
         throw "Unexpected Versions directory at $versions."
     }
-    foreach ($name in 'active-release.txt', 'OpenMW RTX.cmd', 'OpenMW RTX Launcher.cmd', 'Start-OpenMW-RTX.ps1') {
+    Remove-OpenMWRTXDesktopShortcut $root.FullName ([Environment]::GetFolderPath('DesktopDirectory'))
+    $launcherLink = Join-Path $root.FullName 'OpenMW RTX Launcher.lnk'
+    if (Test-OpenMWRTXShortcut $launcherLink $root.FullName) { Remove-InstallEntry (Get-Item -LiteralPath $launcherLink) }
+    foreach ($name in 'active-release.txt', 'OpenMW RTX.cmd', 'OpenMW RTX Launcher.cmd', 'Start-OpenMW-RTX.ps1', 'OpenMW RTX.ico') {
         $file = Get-Item -LiteralPath (Join-Path $root.FullName $name) -Force -ErrorAction SilentlyContinue
         if ($file -and !$file.PSIsContainer) { Remove-InstallEntry $file }
     }
@@ -73,7 +77,7 @@ try {
     if ($RemoveProfile) {
         $profileDir = Get-Item -LiteralPath $profile -Force -ErrorAction SilentlyContinue
         if ($profileDir -and $profileDir.PSIsContainer) { Remove-InstallEntry $profileDir }
-        foreach ($name in 'Uninstall OpenMW RTX.cmd', 'Uninstall-OpenMW-RTX.ps1', '.openmw-rtx-install') {
+        foreach ($name in 'Uninstall OpenMW RTX.cmd', 'Uninstall-OpenMW-RTX.ps1', 'OpenMW-RTX-Shortcuts.ps1', '.openmw-rtx-install') {
             $file = Get-Item -LiteralPath (Join-Path $root.FullName $name) -Force -ErrorAction SilentlyContinue
             if ($file -and !$file.PSIsContainer) { Remove-InstallEntry $file }
         }

@@ -5,13 +5,16 @@ param(
     [string] $InstallRoot = (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\OpenMW-RTX'),
     [string] $ManifestPath,
     [switch] $OfferGrass,
-    [switch] $WithGrass
+    [switch] $WithGrass,
+    [switch] $OfferDesktopShortcut,
+    [switch] $WithDesktopShortcut
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot 'OpenMW-RTX-Shortcuts.ps1')
 
 function Get-MorrowindData {
     param([string] $Path)
@@ -166,10 +169,12 @@ function Expand-PreviewAddon {
     $unpacked
 }
 
-function Confirm-GrassDownload {
+function Confirm-SetupChoice {
+    param([string] $Message)
+
     Add-Type -AssemblyName System.Windows.Forms
     $answer = [Windows.Forms.MessageBox]::Show(
-        "Download the optional grass replacement pack? You choose which groundcover plugins to enable in your OpenMW RTX profile.",
+        $Message,
         'OpenMW RTX setup',
         [Windows.Forms.MessageBoxButtons]::YesNo,
         [Windows.Forms.MessageBoxIcon]::Question,
@@ -277,9 +282,10 @@ try {
         Write-Host "Installed the animated water texture in $waterFolder"
     }
 
-    foreach ($script in 'Start-OpenMW-RTX.ps1', 'Uninstall-OpenMW-RTX.ps1') {
+    foreach ($script in 'Start-OpenMW-RTX.ps1', 'Uninstall-OpenMW-RTX.ps1', 'OpenMW-RTX-Shortcuts.ps1') {
         Write-InstallFile (Join-Path $InstallRoot $script) ([IO.File]::ReadAllText((Join-Path $PSScriptRoot $script)))
     }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'OpenMW RTX.ico') -Destination (Join-Path $InstallRoot 'OpenMW RTX.ico') -Force
     Write-InstallFile (Join-Path $InstallRoot 'OpenMW RTX.cmd') @'
 @echo off
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OpenMW-RTX.ps1" %*
@@ -296,11 +302,29 @@ if errorlevel 1 pause
 if errorlevel 1 pause
 '@
     Write-InstallFile (Join-Path $InstallRoot 'active-release.txt') ($id + "`r`n")
+    $launcherLink = Join-Path $InstallRoot 'OpenMW RTX Launcher.lnk'
+    if (!(Get-Item -LiteralPath $launcherLink -Force -ErrorAction SilentlyContinue)) {
+        New-OpenMWRTXShortcut $launcherLink $InstallRoot
+    }
     Write-Host "Installed OpenMW RTX in $InstallRoot"
     Write-Host "Launch with $(Join-Path $InstallRoot 'OpenMW RTX.cmd')"
-    Write-Host "Manage mods with $(Join-Path $InstallRoot 'OpenMW RTX Launcher.cmd')"
+    Write-Host "Manage mods with $launcherLink"
     Write-Host "Uninstall with $(Join-Path $InstallRoot 'Uninstall OpenMW RTX.cmd')"
     Write-Host "Profile and mods are in $profile"
+
+    if ($WithDesktopShortcut -or $OfferDesktopShortcut) {
+        $desktop = [Environment]::GetFolderPath('DesktopDirectory')
+        $desktopLink = Get-OpenMWRTXDesktopShortcut $InstallRoot $desktop
+        if (!(Test-OpenMWRTXShortcut $desktopLink $InstallRoot) -and
+            ($WithDesktopShortcut -or (Confirm-SetupChoice 'Create an OpenMW RTX Launcher shortcut on your desktop?'))) {
+            try {
+                $desktopLink = Add-OpenMWRTXDesktopShortcut $InstallRoot $desktop
+                Write-Host "Created $desktopLink"
+            } catch {
+                Write-Warning "OpenMW RTX is installed. The desktop shortcut could not be created. $($_.Exception.Message)"
+            }
+        }
+    }
 
     $grassFolder = Join-Path $profile 'rtx-remix\mods\OpenMWGrass'
     $grassLayer = Join-Path $grassFolder 'mod.usda'
@@ -313,7 +337,7 @@ if errorlevel 1 pause
     if ($grass -and ($OfferGrass -or $WithGrass -or $upgradeGrass)) {
         if ((Test-Path -LiteralPath $grassFolder) -and !$upgradeGrass) {
             Write-Host "Kept your existing grass folder at $grassFolder"
-        } elseif ($upgradeGrass -or $WithGrass -or (Confirm-GrassDownload)) {
+        } elseif ($upgradeGrass -or $WithGrass -or (Confirm-SetupChoice 'Download the optional grass replacement pack? You choose which groundcover plugins to enable in your OpenMW RTX profile.')) {
             try {
                 if (!$stage) { $stage = New-InstallStage $versions }
                 Write-Host 'Downloading the optional grass pack...'

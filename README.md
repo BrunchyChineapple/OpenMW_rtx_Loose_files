@@ -11,14 +11,16 @@ Use Windows x64 with an RTX-capable NVIDIA GPU and the
 The preview was built from fresh Windows checkouts and tested through a base-game start in Seyda
 Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.4/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.5/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
-3. Choose whether to download the optional grass pack. The default is **No**. Run setup again if
-   you decide to add the pack later.
-4. In `%LOCALAPPDATA%\Programs\OpenMW-RTX`, run **OpenMW RTX Launcher.cmd** to set up mods
-   and play, or **OpenMW RTX.cmd** to start the game directly.
+3. Choose whether to create a desktop shortcut or download the optional grass pack. Each defaults
+   to **No**. Run setup again if you decide to add either later.
+4. Open **OpenMW RTX Launcher** on your desktop or in `%LOCALAPPDATA%\Programs\OpenMW-RTX` to set
+   up mods and play. **OpenMW RTX.cmd** in the installation folder starts the game directly.
+
+When running setup from PowerShell, pass `-WithDesktopShortcut` to create the desktop shortcut.
 
 The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
 `Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.
@@ -37,8 +39,8 @@ looks depends on what the renderer supports. Remix USD replacements are an addit
 ### Uninstall
 
 Run **Uninstall OpenMW RTX.cmd** from the same folder as the RTX launcher. It removes the standalone
-engine and runtime and keeps your `Profile`, including saves, settings, and mods. Reinstall in the
-same folder to use that profile again.
+engine, runtime, and shortcuts created by setup. It keeps your `Profile`, including saves, settings,
+and mods. Reinstall in the same folder to use that profile again.
 
 To remove the profile as well, close OpenMW RTX, open PowerShell in the installation directory, and run
 `.\Uninstall-OpenMW-RTX.ps1 -InstallRoot (Get-Location).Path -RemoveProfile`. Setup also includes
