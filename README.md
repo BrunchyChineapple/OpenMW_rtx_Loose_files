@@ -103,7 +103,7 @@ For a local test, use the generated `release-offline.json` and a separate instal
 
 `openmw_grass.usda` replaces Morrowind's groundcover with grass from an RTX scatter kit — 45 replacements
 covering about 2.6 million placements across Bitter Coast, the Ascadian Isles, Azura's Coast, the Grazelands,
-West Gash, the Ashlands, Solstheim, two Tamriel Rebuilt regions and Skyrim: Home of the Nords.
+West Gash, the Ashlands, Solstheim, parts of Tamriel Rebuilt and Skyrim: Home of the Nords.
 
 `openmw_perf_overrides.usda` switches off two pieces of geometry whose cost is out of all proportion to what
 they add: four AI-generated cattail placements at 1,914,749 triangles each, and a Bald Cypress replacement's
@@ -131,6 +131,34 @@ In `Profile\settings.cfg`, set `enabled = true` under `[Groundcover]`. Choose yo
 Regenerate the layer for different meshes.
 Players who already have the compatible asset pack can also use the setup ZIP's
 `Enable-OpenMWRTXGrass.ps1` helper with their existing `-AssetPack` path.
+
+### Which groundcover mods match?
+
+The shipped layer matches meshes used by [Remiros' Groundcover](https://www.nexusmods.com/morrowind/mods/46733)
+and the optional grass plugin included with [Skyrim: Home of the Nords](https://www.nexusmods.com/morrowind/mods/44921).
+Choose the regions you play and install those mods with their usual dependencies. For a quick
+Vvardenfell test, enable `groundcover=Rem_BC.esp` and visit Seyda Neen.
+
+| Groundcover pack | Area | Plugin with matching meshes |
+|---|---|---|
+| Remiros' Groundcover | Azura's Coast | `Rem_AC.esp` or `Rem_AC_TR.esp` |
+| Remiros' Groundcover | Ascadian Isles | `Rem_AI.esp` or `Rem_AI_TR.esp` |
+| Remiros' Groundcover | Ashlands | `Rem_AL.esp` or `Rem_AL_TR.esp` |
+| Remiros' Groundcover | Bitter Coast | `Rem_BC.esp` or `Rem_BC_TR.esp` |
+| Remiros' Groundcover | Grazelands | `Rem_GL.esp` or `Rem_GL_TR.esp` |
+| Remiros' Groundcover | West Gash | `Rem_WG.esp` or `Rem_WG_TR.esp` |
+| Remiros' Groundcover | Solstheim | `Rem_Solstheim.esp` |
+| Remiros' Groundcover | Aanthirin (Tamriel Rebuilt) | `Rem_AT_TR.esp` |
+| Remiros' Groundcover | Roth Roryn (Tamriel Rebuilt) | `Rem_RR_TR.esp` |
+| Remiros' Groundcover | Velothi Mountains (Tamriel Rebuilt) | `Rem_VM_TR.esp` |
+| Skyrim: Home of the Nords | Skyrim mainland | `Sky_Main_Grass.esp` |
+
+Where a row lists two variants, pick one for that region. The regular and `_TR` variants share
+cells, so enabling both can duplicate placements. Add the grass plugins as `groundcover=`
+entries in your RTX profile. `Rem_BC.esp` was tested in-game near Seyda Neen. The other entries
+were checked by matching the models used by the plugins against the shipped replacement layer's
+mesh manifest. A different version or a replacer that changes the grass meshes can need a
+regenerated layer.
 
 ### Regenerate the grass layer
 
