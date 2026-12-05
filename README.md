@@ -12,8 +12,9 @@ The preview was built from fresh Windows checkouts and tested through a base-gam
 Neen on Windows 11 with an RTX 4090. The test used a separate profile and Remix presentation.
 The current preview was also tested with the Bethesda opening, the Morrowind title video, the
 main menu, the New Game intro, and Remiros’ groundcover near Pelagiad.
+The loading screen artwork was verified when exiting Arrille’s Tradehouse in Seyda Neen.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.7/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.8/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
@@ -23,7 +24,7 @@ main menu, the New Game intro, and Remiros’ groundcover near Pelagiad.
    up mods and play. **OpenMW RTX.cmd** in the installation folder starts the game directly.
 
 When running setup from PowerShell, pass `-WithDesktopShortcut` to create the desktop shortcut.
-For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.7/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
+For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-04.8/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
 
 The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
 `Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.
@@ -57,7 +58,7 @@ Use the snapshots below for this preview. The commit pins keep the source fixed 
 
 | Component | Branch | Tested source |
 |---|---|---|
-| OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`d51596784370`](https://github.com/BrunchyChineapple/openmwrtx/tree/d515967843703c7d5e904e7b9318fcdefa36a012) |
+| OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`43251af2b3fa`](https://github.com/BrunchyChineapple/openmwrtx/tree/43251af2b3fa1cabe3b562aa2005460fa8f45bce) |
 | Remix runtime | [`codex/standalone-grass-2026-12-04`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/standalone-grass-2026-12-04) | [`4b121cc7030f`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/4b121cc7030f095ed5067e338019dc18cd7be331) |
 
 Use a fresh directory whose path contains no spaces for the source builds. Install Visual Studio 2022
@@ -72,7 +73,7 @@ Run the following in PowerShell from your new build directory.
 $workspace = (Get-Location).Path
 git clone https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files.git Setup
 git clone --branch codex/standalone-water-2026-12-04 https://github.com/BrunchyChineapple/openmwrtx.git OpenMW
-git -C OpenMW switch --detach d515967843703c7d5e904e7b9318fcdefa36a012
+git -C OpenMW switch --detach 43251af2b3fa1cabe3b562aa2005460fa8f45bce
 git clone --branch codex/standalone-grass-2026-12-04 --recurse-submodules https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW.git Remix
 git -C Remix switch --detach 4b121cc7030f095ed5067e338019dc18cd7be331
 git -C Remix submodule update --init --recursive
@@ -104,7 +105,7 @@ For a local test, use the generated `release-offline.json` and a separate instal
 & "$workspace/Setup/installer/New-ReleaseBundle.ps1" `
   -EngineDirectory "$workspace/Engine-stage" -EngineSource "$workspace/OpenMW" `
   -RemixDirectory "$workspace/Remix/_output" -RemixSource "$workspace/Remix" `
-  -EngineCommit d515967843703c7d5e904e7b9318fcdefa36a012 `
+  -EngineCommit 43251af2b3fa1cabe3b562aa2005460fa8f45bce `
   -RemixCommit 4b121cc7030f095ed5067e338019dc18cd7be331 `
   -LegacyDisplayApi -Tag local-preview -OutputDirectory "$workspace/Release-files"
 & "$workspace/Setup/installer/Install-OpenMW-RTX.ps1" `
