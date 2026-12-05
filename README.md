@@ -15,7 +15,7 @@ main menu, the New Game intro, and Remiros’ groundcover near Pelagiad.
 The loading screen artwork was verified when exiting Arrille’s Tradehouse in Seyda Neen.
 This preview was tested through repeated transitions in Seyda Neen and Pelagiad, including reuse of the previous RTX pipeline cache.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.1/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.2/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
@@ -25,7 +25,7 @@ This preview was tested through repeated transitions in Seyda Neen and Pelagiad,
    up mods and play. **OpenMW RTX.cmd** in the installation folder starts the game directly.
 
 When running setup from PowerShell, pass `-WithDesktopShortcut` to create the desktop shortcut.
-For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.1/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
+For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.2/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
 
 The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
 `Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.

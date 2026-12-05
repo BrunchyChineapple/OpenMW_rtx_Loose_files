@@ -259,6 +259,28 @@ function New-InstallStage {
     $path
 }
 
+function Move-InstallDirectory {
+    param([string] $Source, [string] $Destination)
+
+    # Windows can deny a directory move while another process has an extracted file open.
+    $retryDelays = 100, 250, 500, 1000, 2000, 4000
+    for ($attempt = 0; ; $attempt++) {
+        try {
+            [IO.Directory]::Move($Source, $Destination)
+            return
+        } catch [System.Management.Automation.MethodInvocationException] {
+            $failure = $_.Exception.GetBaseException()
+            if ($attempt -ge $retryDelays.Count -or $failure.HResult -notin 0x80070005, 0x80070020, 0x80070021 -or
+                ![IO.Directory]::Exists($Source) -or [IO.Directory]::Exists($Destination) -or [IO.File]::Exists($Destination)) {
+                throw
+            }
+            $delay = $retryDelays[$attempt]
+            Write-Verbose ("Windows denied the move to '{0}' (0x{1:X8}). Retrying in {2} ms." -f $Destination, $failure.HResult, $delay)
+            Start-Sleep -Milliseconds $delay
+        }
+    }
+}
+
 function Expand-PreviewAddon {
     param($Asset, [string] $Name, [string] $Stage)
 
@@ -348,7 +370,7 @@ try {
         }
         Set-EngineProfile (Join-Path $payload 'Engine\openmw.cfg')
         Copy-Item -LiteralPath $ManifestPath -Destination (Join-Path $payload 'release.json')
-        [IO.Directory]::Move($payload, $version)
+        Move-InstallDirectory $payload $version
     }
     $installed = Get-Content -LiteralPath (Join-Path $version 'release.json') -Raw | ConvertFrom-Json
     if ($installed.engine.sha256 -ne $manifest.engine.sha256 -or $installed.remix.sha256 -ne $manifest.remix.sha256 -or
@@ -388,7 +410,7 @@ try {
         if (!(Test-Path -LiteralPath (Join-Path $source 'CommonWaterNormalsFlipbook.dds') -PathType Leaf)) {
             throw 'The water archive is missing its normal-map flipbook.'
         }
-        [IO.Directory]::Move($source, $waterFolder)
+        Move-InstallDirectory $source $waterFolder
         Write-Host "Installed the animated water texture in $waterFolder"
     }
     if ($water -and $water.PSObject.Properties['credits']) {
@@ -475,7 +497,7 @@ if errorlevel 1 pause
                     $assetName = ($assetRefs[0].Groups[1].Value -split '/')[0]
                     $assetFolder = Join-Path $grassFolder $assetName
                     if (!(Test-Path -LiteralPath $assetFolder -PathType Container)) {
-                        [IO.Directory]::Move((Join-Path $source $assetName), $assetFolder)
+                        Move-InstallDirectory (Join-Path $source $assetName) $assetFolder
                     }
                     $previousHashes = [IO.File]::ReadAllText($grassHashes)
                     Write-InstallFile $grassHashes ([IO.File]::ReadAllText((Join-Path $source 'grasshashes.json')))
@@ -490,7 +512,7 @@ if errorlevel 1 pause
                         throw
                     }
                 } else {
-                    [IO.Directory]::Move($source, $grassFolder)
+                    Move-InstallDirectory $source $grassFolder
                 }
                 Write-Host "Installed the optional grass pack in $grassFolder"
                 Write-Host 'Enable your chosen groundcover plugins in your OpenMW RTX profile.'
