@@ -6,6 +6,8 @@ param(
     [string] $ManifestPath,
     [switch] $OfferGrass,
     [switch] $WithGrass,
+    [switch] $OfferOpenPBR,
+    [switch] $WithOpenPBR,
     [switch] $OfferDesktopShortcut,
     [switch] $WithDesktopShortcut
 )
@@ -308,6 +310,26 @@ function Confirm-SetupChoice {
     $answer -eq [Windows.Forms.DialogResult]::Yes
 }
 
+function Enable-OpenPBRPreview {
+    param([string] $Path)
+
+    $original = [IO.File]::ReadAllText($Path)
+    $config = $original
+    foreach ($key in 'rtx.opaqueMaterial.enableOpenPbrOpaqueBase', 'rtx.opaqueMaterial.enableOpenPbrLayeredDiffuse') {
+        $pattern = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=[^\r\n]*'
+        if ($config -match $pattern) {
+            $config = [regex]::Replace($config, $pattern, "$key = True")
+        } else {
+            $config = $config.TrimEnd("`r", "`n") + "`r`n$key = True`r`n"
+        }
+    }
+    if ($config -ceq $original) { return }
+    if ($WithOpenPBR -or (Confirm-SetupChoice 'Enable experimental OpenPBR shading for this RTX profile?')) {
+        Write-InstallFile $Path $config
+        Write-Host 'Enabled experimental OpenPBR shading for this RTX profile.'
+    }
+}
+
 if (!$ManifestPath) { $ManifestPath = Join-Path $PSScriptRoot 'release.json' }
 $ManifestPath = (Get-Item -LiteralPath $ManifestPath).FullName
 $manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
@@ -450,6 +472,10 @@ if errorlevel 1 pause
     Write-Host "Manage mods with $launcherLink"
     Write-Host "Uninstall with $(Join-Path $InstallRoot 'Uninstall OpenMW RTX.cmd')"
     Write-Host "Profile and mods are in $profile"
+
+    if ($WithOpenPBR -or $OfferOpenPBR) {
+        Enable-OpenPBRPreview (Join-Path $profile 'rtx.conf')
+    }
 
     if ($WithDesktopShortcut -or $OfferDesktopShortcut) {
         $desktop = [Environment]::GetFolderPath('DesktopDirectory')

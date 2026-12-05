@@ -19,17 +19,21 @@ The DLSS-NR tonemapping shaders also passed a direct GPU test.
 The procedural particle fix passed a direct GPU test and a live OpenMW save-and-weather smoke test.
 Material texture transforms passed the runtime unit tests and a live Seyda Neen comparison with scrolling, static, and rotated materials beside the existing water.
 
-1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.7/openmw-rtx-setup-win-x64.zip).
+1. Download and extract [`openmw-rtx-setup-win-x64.zip`](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.8/openmw-rtx-setup-win-x64.zip).
 2. Run **Install OpenMW RTX.cmd** and select your installed Morrowind folder or its `Data Files` directory.
    Setup checks for `Morrowind.esm` and `Morrowind.bsa`, then downloads and verifies the engine, Remix
    runtime, and animated water texture pinned in the release manifest.
-3. Choose whether to create a desktop shortcut or download the optional grass pack. Each defaults
-   to **No**. Run setup again if you decide to add either later.
+3. Choose whether to create a desktop shortcut, download the optional grass pack, or enable
+   experimental OpenPBR shading. Each defaults to **No**. Run setup again to opt in later.
 4. Open **OpenMW RTX Launcher** on your desktop or in `%LOCALAPPDATA%\Programs\OpenMW-RTX` to set
    up mods and play. **OpenMW RTX.cmd** in the installation folder starts the game directly.
 
-When running setup from PowerShell, pass `-WithDesktopShortcut` to create the desktop shortcut.
-For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.7/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
+When running setup from PowerShell, pass `-WithDesktopShortcut` to create the desktop shortcut
+or `-WithOpenPBR` to enable experimental OpenPBR shading. Setup preserves your current OpenPBR
+settings unless you opt in. To disable the opaque preview after opting in, set
+`rtx.opaqueMaterial.enableOpenPbrOpaqueBase` and `rtx.opaqueMaterial.enableOpenPbrLayeredDiffuse`
+to `False` in `Profile\rtx.conf`.
+For offline setup, download the [complete bundle](https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files/releases/download/standalone-preview-2026-12-05.8/openmw-rtx-setup-offline-win-x64.zip). Extract the entire ZIP to one folder and run the same installer. Setup verifies the bundled archives.
 
 The new profile enables only `Morrowind.esm`. It keeps OpenMW settings, saves, and screenshots in
 `Profile`, and Remix settings and mods in `Profile\rtx.conf` and `Profile\rtx-remix\mods`.
@@ -47,6 +51,14 @@ replacers and OpenMW mods can be used through their usual data paths; how a part
 looks depends on what the renderer supports. Remix USD replacements are an additional option.
 [OpenMW's guide to data paths and profiles](https://openmw.readthedocs.io/en/stable/reference/modding/paths.html)
 
+### Experimental OpenPBR
+
+The preview includes opaque material controls, coat and fuzz, thin-film iridescence, and
+clear, rough, and scattering transmission. The same build includes GPU point-instancer
+updates and retained scene lights for OpenMW. MaterialX loading supports authored constants
+and selected direct image inputs. See the renderer's [OpenPBR authoring guide](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/blob/1f3cdb51eec4aa1de30abfce674e3ecfe7e293b8/documentation/OpenPbrOpaqueBase.md)
+for supported inputs and renderer limits.
+
 ### Uninstall
 
 Run **Uninstall OpenMW RTX.cmd** from the same folder as the RTX launcher. It removes the standalone
@@ -63,8 +75,8 @@ Use the snapshots below for this preview. The commit pins keep the source fixed 
 
 | Component | Branch | Tested source |
 |---|---|---|
-| OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`43251af2b3fa`](https://github.com/BrunchyChineapple/openmwrtx/tree/43251af2b3fa1cabe3b562aa2005460fa8f45bce) |
-| Remix runtime | [`codex/standalone-grass-2026-12-04`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/standalone-grass-2026-12-04) | [`a2daf146524c`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/a2daf146524c567796ab0b34b9ee5bc3c95a80b2) |
+| OpenMW engine | [`codex/standalone-water-2026-12-04`](https://github.com/BrunchyChineapple/openmwrtx/tree/codex/standalone-water-2026-12-04) | [`15600fe5a739`](https://github.com/BrunchyChineapple/openmwrtx/tree/15600fe5a73953e35c64ae3f381e5444ca7eb2c1) |
+| Remix runtime | [`codex/standalone-grass-2026-12-04`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/codex/standalone-grass-2026-12-04) | [`1f3cdb51eec4`](https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW/tree/1f3cdb51eec4aa1de30abfce674e3ecfe7e293b8) |
 
 Use a fresh directory whose path contains no spaces for the source builds. Install Visual Studio 2022
 with Desktop development with C++, the Windows SDK, Git for Windows, 7-Zip, CMake, Ninja, Meson, and
@@ -78,9 +90,9 @@ Run the following in PowerShell from your new build directory.
 $workspace = (Get-Location).Path
 git clone https://github.com/BrunchyChineapple/OpenMW_rtx_Loose_files.git Setup
 git clone --branch codex/standalone-water-2026-12-04 https://github.com/BrunchyChineapple/openmwrtx.git OpenMW
-git -C OpenMW switch --detach 43251af2b3fa1cabe3b562aa2005460fa8f45bce
+git -C OpenMW switch --detach 15600fe5a73953e35c64ae3f381e5444ca7eb2c1
 git clone --branch codex/standalone-grass-2026-12-04 --recurse-submodules https://github.com/BrunchyChineapple/dxvk-remix-remixplus_OpenMW.git Remix
-git -C Remix switch --detach a2daf146524c567796ab0b34b9ee5bc3c95a80b2
+git -C Remix switch --detach 1f3cdb51eec4aa1de30abfce674e3ecfe7e293b8
 git -C Remix submodule update --init --recursive
 
 $env:Path = 'C:\Program Files\7-Zip;C:\Program Files\Git\bin;C:\Program Files (x86)\Microsoft Visual Studio\Installer;' + $env:Path
@@ -110,8 +122,8 @@ For a local test, use the generated `release-offline.json` and a separate instal
 & "$workspace/Setup/installer/New-ReleaseBundle.ps1" `
   -EngineDirectory "$workspace/Engine-stage" -EngineSource "$workspace/OpenMW" `
   -RemixDirectory "$workspace/Remix/_output" -RemixSource "$workspace/Remix" `
-  -EngineCommit 43251af2b3fa1cabe3b562aa2005460fa8f45bce `
-  -RemixCommit a2daf146524c567796ab0b34b9ee5bc3c95a80b2 `
+  -EngineCommit 15600fe5a73953e35c64ae3f381e5444ca7eb2c1 `
+  -RemixCommit 1f3cdb51eec4aa1de30abfce674e3ecfe7e293b8 `
   -LegacyDisplayApi -Tag local-preview -OutputDirectory "$workspace/Release-files"
 & "$workspace/Setup/installer/Install-OpenMW-RTX.ps1" `
   -Morrowind 'C:\Games\Morrowind' -InstallRoot "$workspace/Installed-RTX-Test" `
